@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rolling-number",
+  "type": "registry:component",
+  "title": "Rolling number",
+  "description": "Digits roll to the new value.",
+  "files": [
+    {
+      "path": "motion/RollingNumber.tsx",
+      "type": "registry:component",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\n\ntype Props = { value: number; format?: (value: number) => string };\n\nexport function RollingNumber({ value, format = (v) => v.toLocaleString(\"en-US\") }: Props) {\n  const text = format(value);\n  return (\n    <span className=\"rn\" role=\"img\" aria-label={text}>\n      <style dangerouslySetInnerHTML={{ __html: css }} />\n      {text.split(\"\").map((c, i) => {\n        // Count from the right, so units stay units when the number grows.\n        const key = text.length - i;\n        return /\\d/.test(c) ? (\n          <span key={key} className=\"rn-d\" aria-hidden=\"true\">\n            <span style={{ transform: `translateY(${-Number(c) * 10}%)` }}>{\"0123456789\".split(\"\").map((n) => <i key={n}>{n}</i>)}</span>\n          </span>\n        ) : <span key={key + c} aria-hidden=\"true\">{c}</span>;\n      })}\n    </span>\n  );\n}\n\n/* Light and dark follow the parent's color-scheme.\n   Set --kit-accent and --kit-radius on any parent to restyle. */\nconst css = `\n.rn{display:inline-flex;line-height:1.15;font-variant-numeric:tabular-nums}\n.rn-d{height:1.15em;overflow:hidden;mask:linear-gradient(transparent,#000 14% 86%,transparent)}\n.rn-d>span{display:block;transition:transform .7s cubic-bezier(.2,.9,.25,1)}\n.rn i{display:block;height:1.15em;font-style:normal}\n@media (prefers-reduced-motion:reduce){.rn *{transition:none!important}}\n`;\n"
+    }
+  ]
+}
