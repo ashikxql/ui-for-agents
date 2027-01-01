@@ -2,7 +2,7 @@
 
 [![MIT license](https://img.shields.io/badge/license-MIT-3d82ff)](LICENSE) ![React 18 or newer](https://img.shields.io/badge/React-18%2B-3d82ff) ![30 free pieces](https://img.shields.io/badge/pieces-30-3d82ff) [![GitHub stars](https://img.shields.io/github/stars/ashikxql/ui-for-agents?color=3d82ff)](https://github.com/ashikxql/ui-for-agents/stargazers)
 
-**[Browse the library](https://ashikxql.github.io/ui-for-agents/)** · [Install](#install) · [Library](#library) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
+**[Browse the library](https://ui-for-agents.vercel.app/)** · [Install](#install) · [Library](#library) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md)
 
 Free UI for AI agents and the SaaS around them. Every piece is one `.tsx` file with its styles inside. No Tailwind, icon or animation library needed.
 
