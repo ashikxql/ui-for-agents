@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-export type Approval = { id: string; agent: string; title: string; detail: string; amount?: string };
+export type Approval = { id: string; agent: string; title: string; detail: string; amount?: string; /** Short facts to check before saying yes */ facts?: [label: string, value: string][] };
 
 type Props = { items: Approval[]; onAnswer: (id: string, approved: boolean) => void };
 
@@ -25,31 +25,31 @@ export function PhoneApprovals({ items, onAnswer }: Props) {
     }, 240);
   };
   const x = leaving ? leaving * 460 : drag;
+  const stop = () => { start.current = null; setDrag(0); };
 
   return (
     <section className="ph" aria-label="Approvals">
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <h1>{left.length ? "Needs your OK" : "All clear"}</h1>
-      <p role="status">{left.length ? left.length + " waiting" : "Your agents can carry on."}</p>
-      <div className="ph-stack">
-        {left.slice(0, 3).reverse().map((i) => {
-          const at = left.indexOf(i);
-          return (
-            <article
-              key={i.id}
-              data-live={at === 0 && start.current !== null}
-              style={{ transform: at ? `translateY(${at * 13}px) scale(${1 - at * 0.05})` : `translateX(${x}px) rotate(${x / 26}deg)`, opacity: at === 2 ? 0.6 : 1 }}
-              onPointerDown={at ? undefined : (e) => { start.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
-              onPointerMove={at ? undefined : (e) => { if (start.current !== null) setDrag(e.clientX - start.current); }}
-              onPointerUp={at ? undefined : () => { start.current = null; Math.abs(drag) > 96 ? answer(drag > 0) : setDrag(0); }}
-              onPointerCancel={at ? undefined : () => { start.current = null; setDrag(0); }}
-            >
-              <span>{i.agent}</span><h2>{i.title}</h2><p>{i.detail}</p>{i.amount && <strong>{i.amount}</strong>}
-            </article>
-          );
-        })}
-        {!left.length && <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" /><path d="m21 33 8 8 15-17" /></svg>}
-      </div>
+      <header><h1>{top ? "Needs your OK" : "All clear"}</h1><p role="status">{top ? left.length + " waiting" : "Your agents can carry on."}</p></header>
+      {top && (
+        <article
+          key={top.id}
+          data-live={start.current !== null}
+          style={{ transform: `translateX(${x}px) rotate(${x / 40}deg)` }}
+          onPointerDown={(e) => { start.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerMove={(e) => { if (start.current !== null) setDrag(e.clientX - start.current); }}
+          onPointerUp={() => { if (Math.abs(drag) > 96) { start.current = null; answer(drag > 0); } else stop(); }}
+          onPointerCancel={stop}
+        >
+          <span>{top.agent}</span>
+          <h2>{top.title}</h2>
+          <p>{top.detail}</p>
+          {top.amount && <strong>{top.amount}</strong>}
+          {top.facts && <dl>{top.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+        </article>
+      )}
+      {left.length > 1 && <div className="ph-next"><h3>Up next</h3>{left.slice(1, 3).map((i) => <p key={i.id}><b>{i.title}</b><span>{i.amount ?? i.agent}</span></p>)}</div>}
+      {!top && <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" /><path d="m22 33 7 7 14-15" /></svg>}
       {top && <footer><button type="button" onClick={() => answer(false)}>Decline</button><button type="button" className="ph-main" onClick={() => answer(true)}>Approve</button></footer>}
     </section>
   );
@@ -58,16 +58,16 @@ export function PhoneApprovals({ items, onAnswer }: Props) {
 /* Light and dark follow the parent's color-scheme.
    Set --kit-accent and --kit-radius on any parent to restyle. */
 const css = `
-.ph{--ink:light-dark(#16181b,#f1f2f3);--mut:light-dark(#686d74,#9ca1a8);--line:light-dark(#0000000f,#ffffff14);--card:light-dark(#fff,#1b1c1e);--soft:light-dark(#f1f2f4,#2a2c2f);--acc:var(--kit-accent,#1f7aff);
-  box-sizing:border-box;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;height:100%;min-height:600px;padding:64px 20px 30px;background:light-dark(#f4f5f7,#101113);font-size:16px;overflow:hidden}
+.ph{--ink:light-dark(#16181b,#f1f2f3);--mut:light-dark(#6c7178,#979ca4);--line:light-dark(#0000000d,#ffffff12);--soft:light-dark(#f4f5f6,#1f2123);--acc:var(--kit-accent,#1f7aff);
+  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:58px 18px 34px;overflow:hidden}
 .ph *{box-sizing:border-box}:where(.ph) button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.ph button:disabled{cursor:default}.ph :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.ph>h1{margin:0;font-size:32px;line-height:1.1;font-weight:650;letter-spacing:-.03em}.ph>p{margin:6px 0 0;color:var(--mut)}
-.ph-stack{position:relative;display:grid;flex:1;align-items:center;margin:20px 0}
-.ph article{background:var(--card);border-radius:var(--kit-radius,16px);box-shadow:0 0 0 1px var(--line),0 1px 2px #0000000a,0 8px 24px -12px #0000001f;grid-area:1/1;min-height:270px;padding:22px;touch-action:pan-y;cursor:grab;user-select:none;transition:transform .26s cubic-bezier(.2,.8,.2,1),opacity .2s}
-.ph article[data-live=true]{transition:none;cursor:grabbing}
-.ph article span{color:var(--acc);font-size:14px;font-weight:550}.ph h2{margin:10px 0 8px;font-size:23px;line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.ph article p{margin:0;color:var(--mut);line-height:1.45}.ph strong{display:block;margin-top:18px;font-size:30px;font-weight:600;letter-spacing:-.03em}
-.ph-stack svg{width:96px;margin:auto;fill:none;stroke:var(--acc);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.ph circle{fill:color-mix(in srgb,var(--acc) 13%,transparent);stroke:none}
-.ph footer{display:grid;grid-template-columns:1fr 1.5fr;gap:10px}.ph footer button{height:54px;border-radius:27px;background:light-dark(#e3e6e9,#2b2d31);font-weight:600}.ph footer .ph-main{background:var(--acc);color:#fff}
+.ph header{display:flex;align-items:baseline;justify-content:space-between;min-height:40px;padding-top:6px}.ph h1{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.025em}.ph header p{margin:0;color:var(--mut);font-size:14px}
+.ph article{margin-top:14px;padding:18px;border-radius:22px;background:light-dark(#fff,#1a1b1d);box-shadow:0 0 0 1px var(--line),0 10px 30px light-dark(#00000012,#0006);touch-action:pan-y;cursor:grab;user-select:none;transition:transform .26s cubic-bezier(.2,.8,.2,1);animation:ph-in .3s cubic-bezier(.2,.8,.2,1)}.ph article[data-live=true]{transition:none;cursor:grabbing}
+.ph article>span{color:var(--mut);font-size:13px}.ph h2{margin:5px 0 3px;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.015em}.ph article>p{margin:0;color:var(--mut);font-size:14.5px}.ph strong{display:block;margin-top:16px;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.035em}
+.ph dl{margin:16px 0 0;border-top:1px solid var(--line)}.ph dl div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px}.ph dl div+div{border-top:1px solid var(--line)}.ph dl div:last-child{padding-bottom:0}.ph dt{color:var(--mut)}.ph dd{margin:0}
+.ph-next{margin-top:24px}.ph h3{margin:0 0 4px;color:var(--mut);font-size:13px;font-weight:500}.ph-next p{display:flex;justify-content:space-between;gap:12px;margin:0;padding:9px 0;color:var(--ink)}.ph-next b{font-weight:500}.ph-next span{color:var(--mut);font-size:14px}
+.ph>svg{width:72px;margin:auto;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.ph circle{fill:color-mix(in srgb,var(--acc) 10%,transparent);stroke:none}
+.ph footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}.ph footer button{height:48px;border-radius:24px;background:var(--soft);font-weight:550}.ph footer .ph-main{background:var(--acc);color:#fff}
+@keyframes ph-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.ph *{animation:none!important;transition:none!important}}
 `;
