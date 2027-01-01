@@ -45,12 +45,8 @@ nav button.l{display:flex;align-items:center;gap:7px;border:0;background:none}na
 @media(max-width:700px){nav .m,nav .gh{display:none}.steps button{padding:0 8px}#play{padding-inline:12px}}
 </style>
 <nav aria-label="Main"><a class="logo" href="#top"><svg viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke-width="2.2" stroke-linecap="round"><path stroke="currentColor" d="M2 4c5 0 4 7 9 7M2 11h9M2 18c5 0 4-7 9-7"/><path stroke="var(--acc)" d="M15 11h5"/></svg>UI for Agents</a>
-<button class="l" id="menu" type="button" aria-expanded="false" aria-controls="panel">Library<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><a class="l m" href="#install">Install</a><a class="l m" href="#questions">Questions</a><a class="l sr" href="#library" id="seek">Search<kbd>/</kbd></a><a class="l gh" id="gh" href="https://github.com" hidden>GitHub</a><span id="theme"></span><a class="btn" href="#library">Browse</a><div id="panel" hidden></div></nav>
-<div id="home"><header class="in hero" id="top">
-<h1>React UI for AI agents.<br><span>For the moments they need you.</span></h1>
-<p>Thirty free components, blocks and phone screens for agents and SaaS. Copy one file, and the code is yours.</p>
-<div class="go"><a class="btn" href="#library">Browse the library</a><a class="btn two" href="#install">Install one</a></div>
-<div id="cmd"></div></header>
+<button class="l" id="menu" type="button" aria-expanded="false" aria-controls="panel">Library<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button><a class="l m" href="#install">Install</a><a class="l m" href="#questions">Questions</a><a class="l sr" href="#library" id="seek" aria-label="Search the library"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11M13 13l3.500 3.500"/></svg><kbd>/</kbd></a><span id="theme"></span><a class="l gh" id="gh" href="https://github.com/ashikxql/ui-for-agents"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.800 2.200 4.600 5 .7-3.600 3.500.9 5L10 14.200l-4.500 2.400.9-5L2.800 8.100l5-.7z"/></svg><span id="stars">GitHub</span></a><a class="btn" href="#library">Browse library</a><div id="panel" hidden></div></nav>
+<div id="home"><header class="ah" id="top"><div class="ah-mid"><h1>React UI for AI agents.<br><span>For the moments they need you.</span></h1><p>Give this agent a task. It answers with real pieces from the library.</p></div></header>
 <section class="in" id="details" aria-label="What you get"><div class="bento">
 <div class="glow w4 ask"><canvas id="silk" aria-hidden="true"></canvas><div class="t"><h3>An agent that stops and asks</h3><p>Answer the card. The run carries on, changes its plan, then asks about money.</p></div><div class="art" id="play"></div></div>
 <div class="glow w2"><div class="t"><h3>One variable for your color</h3><p>Pick one. Every piece on this page follows.</p></div><div class="art" id="a2"></div></div>
@@ -210,6 +206,36 @@ body>nav .btn{background:var(--soft);color:var(--ink)}nav .sr{display:flex;gap:1
 @media(max-width:900px){aside{padding-top:72px}.brand{position:relative;min-height:470px}.steps3{grid-template-columns:minmax(0,1fr)}.live.full{padding:0}}
 @media(max-width:700px){nav .sr{padding:0 12px!important}nav .sr kbd{display:none}.lvs{grid-template-columns:minmax(0,1fr)}.lv .fit{height:330px}.live{padding:20px 10px}.pickbar .seg{max-width:100%;overflow-x:auto}.pickbar .seg button{flex:none}.cols{grid-template-columns:1fr 1fr}.cols>div{grid-column:1/-1}.bento .t{padding-inline:18px}.steps button{padding:0 7px}}
 @media(pointer:coarse){.cols a,.head p a{min-height:44px}.cmd{height:50px}.cmd .ic,.win .ic{width:44px;height:44px}}
+</style>
+<style>
+/* Navigation */
+body>nav{gap:6px;height:61px}body>nav .logo{margin-right:18px}body>nav .l{color:var(--mut)}body>nav .l:hover{color:var(--ink)}#seek{margin-left:auto}
+nav .sr,nav .gh,.sun{display:flex;align-items:center;gap:8px;height:38px;border:0;border-radius:19px;background:var(--soft)!important}nav .sr{margin:0 0 0 auto;padding:0 8px 0 12px!important}nav .gh{padding:0 15px 0 12px!important;color:var(--ink)!important;text-decoration:none}nav .sr svg,nav .gh svg,.sun svg{width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sun{gap:0;padding:3px;color:var(--mut);cursor:pointer}.sun svg{box-sizing:content-box;padding:7.500px;border-radius:50%}.sun[aria-checked=true] svg:last-child,.sun[aria-checked=false] svg:first-child{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--edge)}
+body>nav .btn{background:var(--btn);color:var(--onbtn)}
+/* Hero: an agent at work */
+.ah{position:relative;padding-top:61px;overflow:clip}.ah-in{--mx:0;--my:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(440px,41vw,600px) minmax(0,1fr);gap:clamp(20px,2vw,28px);align-items:center;max-width:1560px;min-height:clamp(740px,calc(100svh - 61px),860px);margin:auto;padding:28px max(16px,2.200vw)}
+.ah::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 50% at 50% 56%,color-mix(in srgb,var(--acc) 13%,transparent),transparent)}
+.ah-mid{position:relative;z-index:2;text-align:center}.ah h1{max-width:none;margin:0;font-size:clamp(28px,2.700vw,41px);line-height:1.1;letter-spacing:-.036em;font-weight:550;text-wrap:balance}.ah h1 span{color:light-dark(#6f747b,#8c9097)}.ah-mid>p{max-width:none;text-wrap:balance;margin:16px auto 0;color:var(--mut);font-size:16.5px}
+.ah-ask{display:grid;justify-items:center;margin-top:30px;text-align:left}.ah-ask>b{max-width:84%;margin:0 4px 10px auto;padding:8px 15px;border-radius:17px 17px 5px 17px;background:var(--soft);font-size:14.5px;font-weight:450}.ah-ask .pb{width:100%;max-width:none}
+.ah-now{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 9px;min-height:24px;margin-top:14px;color:var(--mut);font-size:14px}.ah-now>i{width:7px;height:7px;border-radius:50%;background:var(--acc)}.ah-now[data-ask=true]{color:var(--ink)}.ah-now[data-ask=true]>i{background:#ee8a1d;animation:ah-p 1.6s ease-out infinite}.ah-now small{flex-basis:100%;text-align:center;font-size:13px}
+.pb textarea:focus-visible{outline:0!important}
+.ah-mid .go{justify-content:center;margin-top:26px}
+.ah-side{position:relative;z-index:2;display:grid;gap:30px;align-content:center;perspective:1300px}.ah-side.l{--t:1;justify-items:end}.ah-side.r{--t:-1}
+.ah-s{width:100%;max-width:380px;transform:rotateY(calc(var(--t)*11deg + var(--mx)*9deg)) rotateX(calc(var(--my)*-7deg));transition:transform .5s cubic-bezier(.2,.8,.2,1)}.ah-s[data-ask=true]{transform:translateZ(46px)}
+.ah-s>a{display:inline-flex;align-items:center;height:24px;margin-bottom:8px;padding:0 9px;border-radius:7px;color:var(--mut);font-size:13px;text-decoration:none;opacity:0;transition:background .3s,color .3s,opacity .3s}.ah-s[data-on=true]>a{opacity:1}.ah-s>a:hover{background:var(--soft);color:var(--ink)}.ah-s[data-new=true]>a{background:var(--acc);color:#fff}
+.ah-b{position:relative;border-radius:16px}.ah-b>*{max-width:none!important;opacity:0;scale:.94;filter:blur(8px);transition:opacity .5s .25s,scale .6s .25s cubic-bezier(.2,1.300,.4,1),filter .5s .25s}.ah-s[data-on=true] .ah-b>*{opacity:1;scale:1;filter:none}
+.ah-b::after{content:"";position:absolute;inset:-5px;border:1.500px solid transparent;border-radius:20px;pointer-events:none;transition:border-color .3s}.ah-s:not([data-on=true]) .ah-b::after{inset:0;border:1px dashed light-dark(#0000001f,#ffffff1c);border-radius:16px}.ah-s[data-new=true] .ah-b::after{border-color:var(--acc)}
+.ah-w{position:absolute;inset:0;z-index:1;width:100%;height:100%;fill:none;pointer-events:none}.ah-w path{stroke:light-dark(#00000014,#ffffff17);stroke-width:1.25}.ah-w path+path{stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-dasharray:14 86;opacity:0}.ah-w [data-on=true] path:first-child{stroke:color-mix(in srgb,var(--acc) 42%,transparent)}.ah-w [data-now=true] path+path{opacity:1;animation:ah-f 1.400s linear infinite}
+.ah-c{position:absolute;top:0;left:0;z-index:4;pointer-events:none;transition:transform .85s cubic-bezier(.5,0,.1,1)}.ah-c svg{display:block;width:22px;fill:var(--acc);stroke:#fff;stroke-width:1.300;stroke-linejoin:round;filter:drop-shadow(0 2px 5px #0005)}.ah-c span{display:block;width:max-content;margin:-3px 0 0 15px;padding:3px 10px;border-radius:4px 12px 12px 12px;background:var(--acc);color:#fff;font-size:13px;font-weight:550}
+@keyframes ah-f{from{stroke-dashoffset:14}to{stroke-dashoffset:-86}}@keyframes ah-p{from{box-shadow:0 0 0 0 #ee8a1d80}to{box-shadow:0 0 0 9px #ee8a1d00}}
+#details{padding-top:clamp(20px,4vw,48px)}
+@media(min-width:1040px) and (max-width:1439px){.ah-b{zoom:.92}}@media(min-width:1040px) and (max-width:1319px){.ah-b{zoom:.85}}@media(min-width:1040px) and (max-width:1139px){.ah-b{zoom:.78}}
+@media(max-width:1039px){.ah h1{font-size:31px}.ah-in{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding-block:44px 30px}.ah-mid{display:contents}.ah-mid>*{position:relative;z-index:2;grid-column:1;width:100%;max-width:600px!important;margin-inline:auto!important;text-align:center}.ah-mid>.ah-ask{text-align:left}.ah-mid>.go{grid-row:5}.ah-w,.ah-c{display:none}.ah-side{display:contents}.ah-s{grid-column:1;grid-row:4;align-self:start;max-width:440px;min-height:386px;margin:22px auto 0;transform:none!important;visibility:hidden;opacity:0;transition:opacity .35s}.ah-s[data-show=true]{visibility:visible;opacity:1}}
+@media(max-width:900px){nav .gh,nav .sr{display:none}#theme{margin-left:auto}body>nav .logo{margin-right:4px}}
+@media(max-width:700px){.ah-ask{margin-top:22px}.ah-ask .pb-row{min-height:72px}}
+@media(pointer:coarse){.sun{height:44px;border-radius:22px}.sun svg{padding:10px}.ah-s>a{height:32px}}
+@media(prefers-reduced-motion:reduce){.ah *{animation:none!important;transition:none!important}}
 </style>
 <script type="text/plain" id="src-ActionButton">
 "use client";
@@ -3495,7 +3521,7 @@ const h=React.createElement,{useState,useEffect,useRef}=React,$=i=>document.getE
 const root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)");
 // The repo link comes from the GitHub Pages address, so there is nothing to edit.
 const owner=location.hostname.match(/^(.+)\.github\.io$/)?.[1],name=location.pathname.split("/")[1],repo=(owner||"ashikxql")+"/"+(owner&&name||"ui-for-agents");
-if(owner){const u="https://github.com/"+repo;$("gh").href=$("star").href=u;$("gh").hidden=false;$("star").textContent="Star on GitHub"}
+if(owner){const u="https://github.com/"+repo;$("star").href=u;$("star").textContent="Star on GitHub"}
 const isDark=()=>root.dataset.look!=="light",themed=new Set();
 const flip=()=>{const t=isDark()?"light":"dark";root.dataset.look=t;try{localStorage.setItem("look",t)}catch{}themed.forEach(f=>f())};
 const useDark=()=>{const[d,set]=useState(isDark());useEffect(()=>{const f=()=>set(isDark());themed.add(f);return()=>themed.delete(f)},[]);return d};
@@ -3607,6 +3633,61 @@ let kept=[];try{kept=JSON.parse(localStorage.getItem("kept")||"[]")}catch{}const
 const Tile=({p,flat})=>{const[ok,setOk]=useState(""),on=useKept().includes(p.id);return h("div",{className:"tile"+(p.cat[0]==="mobile"&&!flat?" tall":"")},h(Fit,{p}),h("button",{className:"ic keep",type:"button","aria-pressed":on,"aria-label":(on?"Remove ":"Save ")+p.name,title:on?"Saved":"Save",onClick:()=>keep(p.id)},h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M5.5 3.5h9v13L10 13l-4.500 3.500z"}))),h("div",{className:"cap"},h("b",null,h("a",{href:"#"+p.id},p.name)),h("span",null,p.text),
   h("button",{className:"ic",type:"button","data-ok":ok==="Copied","aria-label":(ok||"Copy code")+": "+p.name,title:ok||"Copy code",onClick:()=>write(code(p.file),setOk,"")},h("svg",{viewBox:"0 0 20 20"},h("path",{d:ok==="Copied"?"M4.5 10.4 8.4 14.2 15.5 6.4":"M7.5 7.5h8v8h-8zM12.5 7.5v-3h-8v8h3"})))))};
 const Live=({f,wide})=>{const p=by(f);return h("div",{className:"lv"+(wide?" wide":"")},h(Fit,{p,live:true}),h("a",{href:"#"+p.id},h("b",null,p.name),h("i",null,p.cat[1])),h("p",null,p.text))};
+// The hero is a run: a task goes in, pieces come out, and it stops for an answer.
+const st=(l,n)=>l.map(([title,detail],i)=>({title,detail,state:i<n?"done":i===n?"now":"next"}));
+const runs=[
+  {say:"Book the team offsite",doing:"Comparing 9 places",
+   steps:[["Check 12 calendars"],["Compare 9 places"],["Hold the rooms"],["Send the invitations"]],
+   slots:[["AgentStatus",r=>h(AgentStatus,{name:"Juno",state:r.state,note:r.note,elapsed:r.sec})],
+     ["SourceList",()=>h(SourceList,{answer:"Porto fits best in May [1]. Flights cost a third less than Lisbon [2].",sources:[{title:"Team calendars",site:"Calendar",quote:"11 of 12 people are free from 12 to 15 May."},{title:"Flight prices",site:"Travel",quote:"Porto $118, Lisbon $176, both direct."}]})],
+     ["RunSteps",r=>h(RunSteps,{steps:st(r.ans===1?[["Check 12 calendars"],["Compare 9 places"],["Look for cheaper rooms"],["Send you three options"]]:runs[0].steps,r.n),summary:"Offsite is ready"})],
+     ["QuestionCard",r=>h(QuestionCard,{question:"Can I hold 12 rooms until Friday?",context:"Free today. It becomes $480 after Friday.",options:[{label:"Yes, hold them"},{label:"Find cheaper rooms first"}],onAnswer:a=>r.answer(a===null?null:a==="Yes, hold them"?0:1)})]],
+   ends:["12 rooms are held until Friday","Three cheaper options are ready"]},
+  {say:"Plan the spring launch",doing:"Drafting the plan",
+   steps:[["Read the brief"],["Draft the plan"],["Move the dates"],["Share with the team"]],
+   slots:[["AgentCard",r=>h(AgentCard,{name:"Juno",job:r.note,hue:268,mark:0,on:!r.stopped,onToggle:v=>v||r.stop(),stats:[["Tasks",String(6+r.n)],["Asked you",r.k>3?"1":"0"],["Spent","$"+(r.cents/100).toFixed(2)]]})],
+     ["RunSteps",r=>h(RunSteps,{steps:st(runs[1].steps,r.n),summary:"Plan is shared"})],
+     ["RunBudget",r=>h(RunBudget,{task:"Spring launch",limit:r.limit,estimate:240,onLimitChange:r.setLimit,stopped:r.stopped,onStop:r.stop,waiting:r.k===4,items:[{label:"Model",detail:"Writing the plan",cents:Math.round(r.cents*.7),color:"var(--kit-accent)"},{label:"Images",detail:"Two drafts",cents:Math.round(r.cents*.3),color:"#ff9d42"}]})],
+     ["PlanChange",r=>h(PlanChange,{reason:"Design needs two more weeks, so I'd open a waitlist first.",steps:[["a","Write the announcement","done"],["b","Launch on 3 March","removed"],["c","Open a waitlist on 3 March","added"],["d","Launch on 17 March","added"]].map(([id,text,kind])=>({id,text,kind})),onDecide:c=>r.answer(c===null?null:c==="new"?0:1),locked:r.k===6})]],
+   ends:["Waitlist opens on 3 March","The first date stays, 3 March"]},
+  {say:"Tidy the contact list",doing:"Merging 112 pairs",
+   steps:[["Read 2,410 contacts"],["Merge 112 pairs"],["Settle the last one"],["Save a backup"]],
+   slots:[["AgentStatus",r=>h(AgentStatus,{name:"Juno",state:r.state,note:r.note,elapsed:r.sec})],
+     ["StreamedAnswer",r=>{const t="I found 112 people saved twice. Most came from the March import.\n\nI kept the newer phone number each time.";return h(StreamedAnswer,{question:"What did you find?",text:t.slice(0,Math.max(0,(r.tick-16)*4)),streaming:!r.stopped&&(r.tick-16)*4<t.length,onStop:r.stop})}],
+     ["RunSteps",r=>h(RunSteps,{steps:st(runs[2].steps,r.n),summary:"List is tidy"})],
+     ["QuestionCard",r=>h(QuestionCard,{question:"Which Mina Holt is right?",context:"Same email, two companies.",options:[{label:"Holt Studio",detail:"Changed last week"},{label:"Northwind",detail:"Changed in 2024"}],onAnswer:a=>r.answer(a===null?null:a==="Holt Studio"?0:1)})]],
+   ends:["Kept Holt Studio. Backup saved","Kept Northwind. Backup saved"]}];
+mount("top",()=>{
+  const[t,setT]=useState(0),[k,setK]=useState(0),[ans,setAns]=useState(null),[stopped,setStop]=useState(false),[own,setOwn]=useState(false),[tick,setTick]=useState(0),[limit,setLimit]=useState(300),[turn,setTurn]=useState(0),[geo,setGeo]=useState(null),box=useRef(),run=runs[t],calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  // k: 0 idle, 1 to 4 pieces placed (4 waits for you), 5 carrying on, 6 finished
+  const start=(text,auto)=>{let i=runs.findIndex(r=>r.say===text);setOwn(i<0);if(i<0)i=Math.max(0,runs.findIndex(r=>r.say.toLowerCase().split(" ").slice(1).some(w=>w.length>3&&text.toLowerCase().includes(w))));setT(i);setAns(null);setStop(false);setTick(0);setLimit(300);setTurn(x=>x+1);setK(calm?4:1)};
+  useEffect(()=>{const a=setTimeout(()=>start(runs[0].say),700);return()=>clearTimeout(a)},[]);
+  useEffect(()=>{if(stopped||!k||k===4||k===6)return;const a=setTimeout(()=>setK(k+1),k===5?2600:k===3?1900:1500);return()=>clearTimeout(a)},[k,stopped,turn]);
+  const going=k>0&&k!==4&&k<6&&!stopped;
+  useEffect(()=>{if(!going&&!(k===4&&tick<90))return;if(stopped)return;const a=setInterval(()=>setTick(x=>x+1),120);return()=>clearInterval(a)},[going,k===4&&tick<90,stopped,turn]);
+  // Where the threads and the cursor go.
+  useEffect(()=>{const el=box.current,see=()=>{const o=el.getBoundingClientRect(),p=el.querySelector(".pb")?.getBoundingClientRect();if(!p)return;
+      setGeo({w:o.width,h:o.height,p:[p.left-o.left,p.right-o.left,p.top-o.top+p.height/2,p.bottom-o.top],s:[...el.querySelectorAll(".ah-s")].map(e=>{const r=e.querySelector(".ah-b").getBoundingClientRect();return[r.left-o.left,r.right-o.left,r.top-o.top,r.bottom-o.top]})})};
+    see();const ro=new ResizeObserver(see);ro.observe(el);el.querySelectorAll(".ah-b,.pb").forEach(e=>ro.observe(e));const a=setTimeout(see,700);return()=>{ro.disconnect();clearTimeout(a)}},[t,turn,k]);
+  const note=stopped?"Stopped by you":k===4?"Needs your answer":k===5?"Carrying on":k===6?run.ends[ans||0]:run.doing;
+  const r={k,ans,stopped,limit,setLimit,tick,note,sec:Math.floor(tick/8)+4,cents:Math.min(60+tick*1.6,k<6?190:214),n:k<2?0:k<5?k-1>2?2:k-1:k===5?3:4,state:stopped?"failed":k===4?"waiting":k===6?"done":"working",stop:()=>setStop(true),answer:a=>{setStop(false);if(a===null){setAns(null);setK(4)}else{setAns(a);setK(5)}}};
+  const at=k>=1&&k<=4?k-1:k===5?3:null,g=geo&&geo.s.length===4?geo:null;
+  let cur=null;if(g){const L=at!==null&&at<2;cur=at===null?[g.p[1]-46,g.p[3]-6]:L?[g.s[at][1]-34,g.s[at][3]-12]:[g.s[at][0]+22,g.s[at][3]-8]}
+  const line=i=>{const[a,b,c,d]=g.s[i],y=c+Math.min((d-c)/2,90),l=i<2,x1=l?g.p[0]:g.p[1],x2=l?b:a,m=(x1+x2)/2;return`M${x1} ${g.p[2]}C${m} ${g.p[2]} ${m} ${y} ${x2} ${y}`};
+  const move=e=>{const o=box.current.getBoundingClientRect();box.current.style.setProperty("--mx",((e.clientX-o.left)/o.width-.5).toFixed(3));box.current.style.setProperty("--my",((e.clientY-o.top)/o.height-.5).toFixed(3))};
+  const slot=i=>{const[f,C]=run.slots[i],p=by(f),on=k>i;return h("div",{key:turn+f,className:"ah-s","data-on":on,"data-new":at===i&&k<5,"data-ask":k===4&&i===3&&!stopped,"data-show":(k<1?0:Math.min(k,4)-1)===i},h("a",{href:"#"+p.id,tabIndex:on?0:-1},p.name),h("div",{className:"ah-b",ref:e=>{if(e)e.inert=!on}},C(r)))};
+  const word=stopped?"Stopped. Give it another task.":k===0?"Ready":k===4?"Juno is waiting for your answer.":k===5?"Thanks. Juno is carrying on.":k===6?run.ends[ans||0]+".":"Juno is adding: "+by(run.slots[k-1][0]).name.toLowerCase();
+  return h("div",{className:"ah-in",ref:box,onPointerMove:move},
+    g&&h("svg",{className:"ah-w",viewBox:`0 0 ${g.w} ${g.h}`,"aria-hidden":true},[0,1,2,3].map(i=>h("g",{key:i,"data-on":k>i,"data-now":at===i&&!stopped},h("path",{d:line(i)}),h("path",{d:line(i),pathLength:100})))),
+    h("div",{className:"ah-side l"},slot(0),slot(1)),
+    h("div",{className:"ah-mid"},h("h1",null,"React UI for AI agents.",h("br"),h("span",null,"For the moments they need you.")),h("p",null,"Give this agent a task. It answers with real pieces from the library."),
+      h("div",{className:"ah-ask"},h("b",null,k>0?run.say:"\u00a0"),h(PromptBox,{key:"p",placeholder:"Give Juno a task",suggestions:going?[]:runs.filter((x,i)=>i!==t||!k).map(x=>x.say),busy:going,onSend:start,onStop:r.stop}),
+        h("div",{className:"ah-now","data-ask":k===4&&!stopped},h("i"),h("span",{role:"status"},word),own&&h("small",null,"This demo knows three tasks, so it picked the closest."))),
+      h("div",{className:"go"},h("a",{className:"btn",href:"#library"},"Browse library"),h("a",{className:"btn two",href:"#install"},"Install one"))),
+    h("div",{className:"ah-side r"},slot(2),slot(3)),
+    cur&&!calm&&k>0&&h("div",{className:"ah-c","aria-hidden":true,style:{transform:`translate(${cur[0]}px,${cur[1]}px)`}},h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M3 2.500 17 9l-6 2.200L8.500 17z"})),h("span",null,k===4&&!stopped?"Your turn":"Juno")));
+});
+fetch("https://api.github.com/repos/"+repo).then(x=>x.ok?x.json():0).then(d=>{if(d?.stargazers_count>0)$("stars").textContent=d.stargazers_count>999?(d.stargazers_count/1000).toFixed(1)+"k":d.stargazers_count}).catch(()=>{});
 mount("sections",()=>h("div",{className:"lvs"},["AgentCard","SourceList","ActionButton","RunSteps"].map(f=>h(Live,{key:f,f})),h(Live,{f:"StreamedAnswer",wide:true})));
 mount("screen",()=>{const[f,setF]=useState("AgentInbox"),p=by(f);return h(React.Fragment,null,h("div",{className:"pickbar"},h("div",{className:"seg",role:"group","aria-label":"Screen"},["AgentInbox","AgentSettings","UsageOverview","PricingPlans"].map(x=>h("button",{key:x,type:"button","aria-pressed":x===f,onClick:()=>setF(x)},by(x).name))),h("a",{href:"#"+p.id},"Open "+p.name.toLowerCase())),h("div",{className:"live"+(f==="AgentInbox"?" full":"")},h("div",{key:f},h(p.Demo))))});
 mount("phones",()=>h(React.Fragment,null,h(P.Agents),h(P.Voice),h(P.Approve)));
@@ -3614,8 +3695,8 @@ mount("facts",()=>[[all.length,"pieces"],[cats.length,"sections"],["1 file","for
 mount("foot",()=>h(React.Fragment,null,h("b",null,"Library"),cats.map(c=>h("a",{key:c[0],href:"#"+c[0]},c[1]))));
 const addCmd=p=>`npx shadcn@latest add https://raw.githubusercontent.com/${repo}/main/registry/${p.id}.json`;
 const CopyIc=({t,label})=>{const[ok,setOk]=useState("");return h("button",{className:"ic",type:"button","data-ok":ok==="Copied","aria-label":ok||label,title:ok||label,onClick:()=>write(t,setOk,"")},h("svg",{viewBox:"0 0 20 20"},h("path",{d:ok==="Copied"?"M4.5 10.4 8.4 14.2 15.5 6.4":"M7.5 7.5h8v8h-8zM12.5 7.5v-3h-8v8h3"})))};
-mount("cmd",()=>{const t=addCmd(by("QuestionCard"));return h("div",{className:"cmd"},h("span",{"aria-hidden":true},"$"),h("code",{title:t},"npx shadcn@latest add ",h("span",null,t.split(" add ")[1])),h(CopyIc,{t,label:"Copy the command"}))});
-mount("theme",Theme);
+
+mount("theme",()=>{const d=useDark();return h("button",{className:"sun",type:"button",role:"switch","aria-checked":d,"aria-label":"Dark theme",onClick:flip},h("svg",{viewBox:"0 0 20 20"},h("circle",{cx:10,cy:10,r:3}),h("path",{d:"M10 3v1.200M10 15.800V17M3 10h1.200M15.800 10H17M5 5l.9.9M14.100 14.100l.9.9M15 5l-.9.9M5.900 14.100 5 15"})),h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M16.500 11.800A6.800 6.800 0 0 1 8.200 3.500a6.800 6.800 0 1 0 8.300 8.300",fill:"currentColor"})))});
 mount("panel",()=>cats.map(c=>h("a",{key:c[0],href:"#"+c[0]},h("b",null,c[1],h("i",null,c[3].length)),h("span",null,c[2]))));
 
 const Install=({p})=>{const[v,setV]=useState("Terminal"),[m,setM]=useState("Copy"),t={Terminal:`npx shadcn@latest add https://raw.githubusercontent.com/${repo}/main/registry/${p.id}.json`,"Coding agent":`Add the component at https://github.com/${repo}/blob/main/${p.cat[0]}/${p.file}.tsx to my components folder, then use it where it fits.`,"By hand":`import { ${p.file} } from "./components/${p.file}";`}[v];
