@@ -103,7 +103,7 @@ pre .s{color:light-dark(#0b7a4b,#8fe0b8)}pre .k{color:light-dark(#0b5fd6,#8ab8ff
 @media(max-width:560px){body>nav .btn{display:none}body>nav{padding-right:10px}}
 @media(max-width:480px){.phones{padding:36px 24px}.phones .frame{scroll-snap-align:center}}
 </style>
-<section class="in sec" id="pieces"><div class="head"><h2>Every preview is running</h2><p>Click, type and drag. None of it is a picture. <a href="#library">See all thirty</a></p></div><div id="sections" style="min-height:900px"></div></section>
+<section class="in sec" id="pieces"><div class="head"><h2>Every preview is running</h2><p>Click, type and drag. None of it is a picture. <a href="#library">See all 29</a></p></div><div id="sections" style="min-height:900px"></div></section>
 <section class="in sec" id="inbox"><div class="head"><h2>Whole screens, ready for your data</h2><p>Your app supplies the tasks and listens for the answer.</p></div><div id="screen" style="min-height:600px"></div></section>
 <section class="in sec" id="pocket"><div class="head"><h2>An answer from your pocket</h2><p>Swipe a request, or reply with one tap. Built with React for the phone browser. <a href="#mobile">See all six</a></p></div><div id="phones" class="phones" style="min-height:720px"></div></section>
 <style>
@@ -1728,67 +1728,6 @@ const css = `
 @media (prefers-reduced-motion:reduce){.sg *{animation:none!important;transition:none!important}}
 `;
 </script>
-<script type="text/plain" id="src-LightThreads">
-"use client";
-
-import * as React from "react";
-
-type Props = {
-  /** Any six-digit hex colour */
-  color?: string;
-  lines?: number;
-  height?: number;
-  /** 0 stops the motion, 1 is normal */
-  speed?: number;
-};
-
-export function LightThreads({ color = "#3d82ff", lines = 90, height = 320, speed = 1 }: Props) {
-  const ref = React.useRef<HTMLCanvasElement>(null);
-  React.useEffect(() => {
-    const cv = ref.current;
-    const g = cv?.getContext("2d");
-    if (!cv || !g) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || speed === 0;
-    const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)).join();
-    let frame = 0, t = 2, last = 0, seen = true;
-    const draw = () => {
-      const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-      if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
-      g.setTransform(r, 0, 0, r, 0, 0);
-      g.clearRect(0, 0, w, h);
-      for (let i = 0; i < lines; i++) {
-        const u = (i / (lines - 1)) * 2 - 1;
-        const shine = Math.pow(0.5 + 0.5 * Math.cos(u * 4 - t), 3);
-        g.strokeStyle = `rgba(${rgb},${(0.1 + 0.75 * shine).toFixed(3)})`;
-        g.beginPath();
-        for (let x = 0; x <= w + 12; x += 12) {
-          const d = x / w;
-          const y = h / 2 + h * 0.4 * (u * (0.35 + 0.65 * Math.abs(Math.cos(d * 3.1 + t * 0.2))) + 0.3 * Math.sin(u * 3 + d * 5 + t));
-          x ? g.lineTo(x, y) : g.moveTo(x, y);
-        }
-        g.stroke();
-      }
-    };
-    const tick = (now: number) => {
-      t += Math.min(0.05, (now - last) / 1000) * 0.5 * speed;
-      last = now;
-      draw();
-      if (seen) frame = requestAnimationFrame(tick);
-    };
-    const size = new ResizeObserver(draw);
-    size.observe(cv);
-    // Rest while it is off screen.
-    const view = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting && !still;
-      cancelAnimationFrame(frame);
-      if (seen) frame = requestAnimationFrame((n) => { last = n; tick(n); });
-    });
-    view.observe(cv);
-    return () => { cancelAnimationFrame(frame); size.disconnect(); view.disconnect(); };
-  }, [color, lines, speed]);
-  return <canvas ref={ref} aria-hidden="true" style={{ display: "block", width: "100%", height }} />;
-}
-</script>
 <script type="text/plain" id="src-ToolOrbit">
 "use client";
 
@@ -3158,66 +3097,6 @@ const css = `
 `;
 
 return AgentSettings})();
-const LightThreads=(()=>{
-
-
-function LightThreads({ color = "#3d82ff", lines = 90, height = 320, speed = 1 }) {
-  const ref = React.useRef(null);
-  React.useEffect(() => {
-    const cv = ref.current;
-    const g = cv?.getContext("2d");
-    if (!cv || !g) return;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches || speed === 0;
-    const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)).join();
-    let frame = 0, t = 2, last = 0, seen = true;
-    const draw = () => {
-      const r = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
-      if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) {
-        cv.width = Math.round(w * r);
-        cv.height = Math.round(h * r);
-      }
-      g.setTransform(r, 0, 0, r, 0, 0);
-      g.clearRect(0, 0, w, h);
-      for (let i = 0; i < lines; i++) {
-        const u = i / (lines - 1) * 2 - 1;
-        const shine = Math.pow(0.5 + 0.5 * Math.cos(u * 4 - t), 3);
-        g.strokeStyle = `rgba(${rgb},${(0.1 + 0.75 * shine).toFixed(3)})`;
-        g.beginPath();
-        for (let x = 0; x <= w + 12; x += 12) {
-          const d = x / w;
-          const y = h / 2 + h * 0.4 * (u * (0.35 + 0.65 * Math.abs(Math.cos(d * 3.1 + t * 0.2))) + 0.3 * Math.sin(u * 3 + d * 5 + t));
-          x ? g.lineTo(x, y) : g.moveTo(x, y);
-        }
-        g.stroke();
-      }
-    };
-    const tick = (now) => {
-      t += Math.min(0.05, (now - last) / 1e3) * 0.5 * speed;
-      last = now;
-      draw();
-      if (seen) frame = requestAnimationFrame(tick);
-    };
-    const size = new ResizeObserver(draw);
-    size.observe(cv);
-    const view = new IntersectionObserver(([e]) => {
-      seen = e.isIntersecting && !still;
-      cancelAnimationFrame(frame);
-      if (seen) frame = requestAnimationFrame((n) => {
-        last = n;
-        tick(n);
-      });
-    });
-    view.observe(cv);
-    return () => {
-      cancelAnimationFrame(frame);
-      size.disconnect();
-      view.disconnect();
-    };
-  }, [color, lines, speed]);
-  return /* @__PURE__ */ React.createElement("canvas", { ref, "aria-hidden": "true", style: { display: "block", width: "100%", height } });
-}
-
-return LightThreads})();
 const ToolOrbit=(()=>{
 
 
@@ -3584,7 +3463,6 @@ Usage(){return h(UsageOverview,{title:"Agent runs",unit:"runs",included:8000,day
 Invite(){return h(InvitePeople,{team:[{email:"mina@example.com",role:"Admin"},{email:"theo@example.com",role:"Editor"},{email:"ada@example.com",role:"Viewer"}]})},
 Inbox(){return h(AgentInbox,{onAnswer(){},tasks:[{id:"1",agent:"Billing agent",title:"Refund a double charge",time:"2m",ask:"This customer paid twice for December. I checked both payments against the invoice, and the second one is a mistake.",facts:[["Customer","Holt Studio"],["Amount","$240.00"],["Money arrives","In 3 to 5 days"]],yes:"Refund $240"},{id:"2",agent:"Support agent",title:"Send 38 replies",time:"9m",ask:"These people all asked when dark mode is coming. I wrote one answer and adjusted the greeting for each person.",facts:[["Recipients","38 people"],["Sent from","help@example.com"]],yes:"Send replies"},{id:"3",agent:"Data agent",title:"Merge 112 contacts",time:"21m",ask:"I found contacts that are saved twice with the same email. I would keep the newest details for each one.",facts:[["Duplicates","112"],["Can be undone","For 30 days"]],yes:"Merge contacts"}]})},
 Settings(){return h(AgentSettings,{onSave(){},value:{name:"Billing agent",limit:12,ask:"risky",email:true,learn:false}})},
-Threads(){const a=useAccent();return h("div",{style:{width:"100%",minWidth:300}},h(LightThreads,{color:a,height:340}))},
 Orbit(){return h(ToolOrbit,{label:"Agent",inner:["M4 6h16v12H4zM4 7l8 6 8-6","M5 4h14v16H5zM9 9h6M9 13h6","M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-6"],outer:["M7 3v4M17 3v4M4 8h16M4 5h16v15H4z","M4 5h16v11H9l-5 4z","M12 3l8 4.5v9L12 21l-8-4.5v-9z","M8 8l-4 4 4 4M16 8l4 4-4 4","M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14M16 16l4 4"]})},
 Rolling(){const[v,setV]=useState(48210);useEffect(()=>{const i=setInterval(()=>setV(x=>x+137+x%911),1700);return()=>clearInterval(i)},[]);return h("div",{style:{fontSize:68,fontWeight:600,letterSpacing:"-.04em",color:"light-dark(#16181b,#f4f5f6)"}},h(RollingNumber,{value:v}))},
 Reveal(){const[k,setK]=useState(0);useEffect(()=>{const i=setInterval(()=>setK(x=>x+1),4200);return()=>clearInterval(i)},[]);return h("div",{style:{maxWidth:470,minHeight:120,fontSize:33,lineHeight:1.2,fontWeight:550,letterSpacing:"-.03em",textAlign:"center",textWrap:"balance",color:"light-dark(#16181b,#f4f5f6)"}},h(TextReveal,{key:k},"I read all 14 calls. Three problems came up again and again."))},
@@ -3595,7 +3473,7 @@ Chat(){const[m,setM]=useState([{from:"me",text:"Can you move my Friday calls?"},
 const cats=[["components","Components","Inputs, agent cards, buttons",[["PromptBox","Prompt box","A message box that grows, suggests and can stop a run.",P.Prompt,500],["QuestionCard","Question card","An agent asks a person something and waits for the answer.",Ask,440],["PlanChange","Plan change","Shows what an agent changed in its plan, and why.",Plan,460],["RunBudget","Run budget","Shows what an agent is spending, with a limit you can drag.",Budget,460],["AgentStatus","Agent status","One row that says what an agent is doing and if it needs you.",P.Status,420],["ActionButton","Action button","Follows the work behind it: busy, done or try again.",P.Action,300],["ApiKeyRow","API key row","Show, copy or revoke a key, with the warning in place.",P.Key,500],["SeatPicker","Seat picker","Add or remove paid seats, and see the price change.",Seats,500],["RunSteps","Run steps","What the agent has done, is doing and will do next.",P.Steps,440],["SourceList","Source list","An answer where every claim points to its source.",P.Sources,480],["HandoffNote","Handoff note","What the agent finished, and what it left for a person.",P.Handoff,440],["MemoryList","Memory list","See, edit or remove what an agent remembers.",P.Memory,460],["AgentCard","Agent card","An agent at a glance, with a switch to turn it off.",P.Card,400],["StreamedAnswer","Streamed answer","Text that arrives as it is written, and can be stopped.",P.Stream,480]]],
 ["blocks","Blocks","Whole sections for SaaS pages",[["PricingPlans","Pricing plans","Three plans with monthly and yearly prices.",P.Pricing,860],["UsageOverview","Usage overview","Daily use, and how much of the plan is left.",P.Usage,480],["InvitePeople","Invite people","Add teammates, set roles and catch mistakes early.",P.Invite,480]]],
 ["screens","Screens","Complete app pages",[["AgentInbox","Agent inbox","Every request from your agents, answered in one place.",P.Inbox,1000],["AgentSettings","Agent settings","Limits, approvals and alerts, with changes saved on purpose.",P.Settings,760]]],
-["illustrations","Illustrations","Moving art for landing pages",[["LightThreads","Light threads","Flowing lines in your color. Rests when it is off screen.",P.Threads,640],["ToolOrbit","Tool orbit","Tools circling an agent, with your own icons.",P.Orbit,350]]],
+["illustrations","Illustrations","Moving art for landing pages",[["ToolOrbit","Tool orbit","Tools circling an agent, with your own icons.",P.Orbit,350]]],
 ["motion","Motion","Numbers, text and loaders",[["RollingNumber","Rolling number","Digits roll to the new value.",P.Rolling,360],["TextReveal","Text reveal","Words come into focus one after another.",P.Reveal,470],["ThinkingDots","Thinking dots","A small wave that says work is happening.",P.Dots,260]]],
 ["mobile","Mobile","Phone-sized web screens",[["PhoneAgents","Phone agents","Everyone at work today, with quick answers on top.",P.Agents,376],["PhoneApprovals","Phone approvals","Swipe right to approve, left to decline.",P.Approve,376],["PhoneChat","Phone chat","A chat with one-tap answers.",P.Chat,376],["PhoneRun","Phone run","Time left, pause, and a way to change direction.",P.Run,376],["PhoneVoice","Phone voice","Say a task out loud and check it before sending.",P.Voice,376],["PhoneSpend","Phone spending","Cost for each day and each agent.",P.Spend,376]]]];
 const slug=f=>f.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),all=cats.flatMap(c=>c[3].map(p=>({cat:c,file:p[0],name:p[1],text:p[2],Demo:p[3],w:p[4],id:slug(p[0])}))),by=f=>all.find(p=>p.file===f);

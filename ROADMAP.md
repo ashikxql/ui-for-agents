@@ -1,6 +1,6 @@
 # Roadmap
 
-30 pieces are ready. These come next.
+29 pieces are ready. These come next.
 
 ## Components
 - [ ] File change: what an agent edited, line by line
