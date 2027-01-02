@@ -29,6 +29,17 @@ npx shadcn@latest add https://raw.githubusercontent.com/ashikxql/ui-for-agents/m
 
 Change `question-card` to any install name below.
 
+**With a coding agent**
+
+Run this once in your project. Use `claude`, `cursor`, `vscode` or `codex` for your agent.
+
+```bash
+npx shadcn@latest registry add "@ui-for-agents=https://raw.githubusercontent.com/ashikxql/ui-for-agents/main/registry/{name}.json"
+npx shadcn@latest mcp init --client claude
+```
+
+Then ask it: "Find a piece in @ui-for-agents that lets people approve spending, and add it."
+
 **By hand:** open a file, copy it into your project and import it.
 
 ## Usage
