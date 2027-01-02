@@ -29,9 +29,6 @@ body>nav{position:fixed;z-index:9;top:14px;left:50%;translate:-50%;display:flex;
 .logo{display:flex;align-items:center;gap:10px;height:44px;margin-right:auto;font-weight:550;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.logo svg{flex:none;width:22px}
 nav .l{display:grid;place-items:center;height:44px;padding:0 14px;border-radius:22px;color:var(--mut);text-decoration:none;font-size:15px}nav .l:hover{color:var(--ink);background:var(--soft)}nav .btn{height:44px;padding:0 18px;font-size:15px}
 nav button.l{display:flex;align-items:center;gap:7px;border:0;background:none}nav button.l svg{width:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:rotate .2s}[aria-expanded=true] svg{rotate:180deg}
-#panel{position:absolute;top:calc(100% + 10px);left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:10px;border-radius:26px;background:light-dark(#fff,#131417);box-shadow:inset 0 0 0 1px light-dark(#0000001f,#ffffff1f),0 30px 80px light-dark(#00000026,#000c);animation:in .22s}
-#panel a{padding:14px 16px;border-radius:17px;text-decoration:none}#panel a:hover,#panel a:focus-visible{background:light-dark(#00000012,#ffffff12)}#panel b{display:flex;justify-content:space-between;font-weight:550}#panel b i{font-style:normal;font-weight:400;color:var(--mut)}#panel span{display:block;font-size:14px;line-height:1.4;color:var(--mut)}
-@media(max-width:700px){#panel{grid-template-columns:repeat(2,minmax(0,1fr))}#panel a{padding:11px 12px}}
 .hero{position:relative;overflow:hidden;padding-top:clamp(120px,15vh,170px);background:radial-gradient(70% 46% at 50% 72%,light-dark(#eaf1ff,#15181f),transparent)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
@@ -189,7 +186,7 @@ body>footer{border:0;position:relative}body>footer::before{content:"";flex:0 0 1
 :root{--bg:light-dark(#fff,#0a0a0b);--card:light-dark(#f7f7f8,#151516);--edge:light-dark(#0000000f,#ffffff12)}
 body>nav{top:0;left:0;translate:none;width:100%;height:57px;padding:0 calc(max(16px,3vw) + max(0px,(100vw - 1180px)/2));border-radius:0;background:color-mix(in srgb,var(--bg) 86%,transparent);box-shadow:0 1px 0 var(--edge)}
 body>nav .btn{background:var(--soft);color:var(--ink)}nav .sr{display:flex;gap:10px;margin:0 4px;padding:0 7px 0 13px!important;border-radius:19px;background:var(--soft)}nav .sr kbd{display:grid;place-items:center;width:22px;height:22px;border-radius:11px;background:var(--bg);font:12px inherit}
-#panel{top:64px;left:auto;right:calc(max(16px,3vw) + max(0px,(100vw - 1180px)/2));width:min(640px,calc(100vw - 32px));border-radius:18px}#panel a{border-radius:12px;padding:11px 13px}
+
 .hero{overflow:visible;padding-top:clamp(112px,17vh,164px);padding-bottom:clamp(44px,6vw,68px);background:none}.hero::after{display:none}
 .hero h1{max-width:none;font-size:clamp(33px,4.700vw,54px);line-height:1.06;letter-spacing:-.038em;font-weight:600;text-wrap:wrap}.hero h1 span,.end h2 span{color:light-dark(#6f747b,#8c9097)}.hero>p{max-width:34em;margin-top:22px;font-size:17px;line-height:1.6}.hero .go,.end .go{justify-content:flex-start}
 .cmd{display:flex;align-items:center;gap:10px;width:min(640px,100%);height:46px;margin-top:18px;padding:0 6px 0 18px;border-radius:23px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge);font:13.5px ui-monospace,SFMono-Regular,Menlo,monospace}.cmd code{flex:1;overflow:hidden;font:inherit;white-space:nowrap;text-overflow:ellipsis}.cmd span{color:var(--mut)}.cmd .ic{flex:none;width:36px;height:36px}.ic[data-ok=true]{color:var(--acc)}
@@ -249,6 +246,17 @@ body>nav .btn{background:var(--btn);color:var(--onbtn)}
 .head.two{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;max-width:none}.head.two p{max-width:25em;margin:0}
 .mob{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mob .tile{position:relative;padding:5px;border-radius:18px;background:none;box-shadow:inset 0 0 0 1px var(--edge)}.mob .tile .fit{height:clamp(500px,49vw,640px);border-radius:14px;background:light-dark(#f8f8f9,#0d0e0f);box-shadow:inset 0 0 0 1px var(--edge)}.mob .tile a::after{inset:auto 0 0;height:62px}.mob .tile .ic{z-index:3}.mob .cap span{color:var(--mut)}
 @media(max-width:900px){.mob{display:flex;margin-inline:-16px;padding-inline:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.mob .tile{flex:0 0 min(320px,84vw);scroll-snap-align:center}.mob .tile .fit{height:590px}}
+</style>
+<style>
+/* Library menu */
+#panel{--in:25px;position:absolute;top:calc(100% + 6px);left:calc(var(--menu-x,0px) - var(--in));width:572px;padding:5px;border-radius:23px;background:light-dark(#f5f6f7,#1b1c1e);box-shadow:0 0 0 1px light-dark(#0000000f,#ffffff17),0 24px 64px light-dark(#0000001f,#000b);animation:in .2s}
+.menu-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:16px 8px 8px;border-radius:18px;background:light-dark(#fff,#111213);box-shadow:0 0 0 1px light-dark(#0000000d,#ffffff12)}
+#panel p{margin:0 0 6px;padding:0 12px;color:var(--mut);font-size:13.5px;line-height:20px}#panel ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+#panel li a{display:block;padding:9px 12px;border-radius:11px;color:var(--ink);text-decoration:none}#panel li a:hover,#panel li a:focus-visible{background:light-dark(#f4f5f6,#1d1f21)}
+#panel b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:500}#panel b i{min-width:26px;padding:0 8px;border-radius:10px;background:light-dark(#f1f2f3,#232527);color:var(--mut);font-size:13px;line-height:20px;font-style:normal;font-weight:400;text-align:center;font-variant-numeric:tabular-nums}#panel li span{display:block;color:var(--mut);font-size:14px;line-height:20px}
+.menu-ft>*{white-space:nowrap}.menu-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 8px 0 20px;color:var(--mut);font-size:14px;line-height:20px}.menu-ft a{display:flex;align-items:center;min-height:38px;padding:0 12px;border-radius:11px;color:var(--ink);font-weight:500;text-decoration:none}.menu-ft a:hover,.menu-ft a:focus-visible{background:light-dark(#0000000a,#ffffff0f)}
+#menu[aria-expanded=true]{background:var(--soft);color:var(--ink)}#menu svg{transition:rotate .2s}#menu[aria-expanded=true] svg{rotate:180deg}body>nav #menu{border-radius:19px}
+@media(max-width:700px){#panel{left:12px;right:12px;width:auto;max-height:calc(100dvh - 84px);overflow-y:auto}.menu-in{grid-template-columns:minmax(0,1fr);gap:14px}.menu-ft a{min-height:44px}}
 </style>
 <script type="text/plain" id="src-ActionButton">
 "use client";
@@ -3569,7 +3577,12 @@ const addCmd=p=>`npx shadcn@latest add https://raw.githubusercontent.com/${repo}
 const CopyIc=({t,label})=>{const[ok,setOk]=useState("");return h("button",{className:"ic",type:"button","data-ok":ok==="Copied","aria-label":ok||label,title:ok||label,onClick:()=>write(t,setOk,"")},h("svg",{viewBox:"0 0 20 20"},h("path",{d:ok==="Copied"?"M4.5 10.4 8.4 14.2 15.5 6.4":"M7.5 7.5h8v8h-8zM12.5 7.5v-3h-8v8h3"})))};
 
 mount("theme",()=>{const d=useDark();return h("button",{className:"sun",type:"button",role:"switch","aria-checked":d,"aria-label":"Dark theme",onClick:flip},h("svg",{viewBox:"0 0 20 20"},h("circle",{cx:10,cy:10,r:3}),h("path",{d:"M10 3v1.200M10 15.800V17M3 10h1.200M15.800 10H17M5 5l.9.9M14.100 14.100l.9.9M15 5l-.9.9M5.900 14.100 5 15"})),h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M16.500 11.800A6.800 6.800 0 0 1 8.200 3.500a6.800 6.800 0 1 0 8.300 8.300",fill:"currentColor"})))});
-mount("panel",()=>cats.map(c=>h("a",{key:c[0],href:"#"+c[0]},h("b",null,c[1],h("i",null,c[3].length)),h("span",null,c[2]))));
+mount("panel",()=>h(React.Fragment,null,
+  h("div",{className:"menu-in"},[["For your app","components","blocks","screens"],["Motion and mobile","illustrations","motion","mobile"]].map(([t,...ids])=>h("div",{key:t},h("p",{id:"m-"+ids[0]},t),h("ul",{"aria-labelledby":"m-"+ids[0]},ids.map(id=>{const c=cats.find(x=>x[0]===id);return h("li",{key:id},h("a",{href:"#"+id},h("b",null,c[1],h("i",null,c[3].length)),h("span",null,c[2])))}))))),
+  h("div",{className:"menu-ft"},h("span",null,"Free, with an MIT license"),h("a",{href:"#library"},"See all "+all.length+" pieces"))));
+// The words in the menu start exactly under the word "Library".
+const placeMenu=()=>{const m=$("menu"),x=m.getBoundingClientRect().left+parseFloat(getComputedStyle(m).paddingLeft);document.body.style.setProperty("--menu-x",x+"px")};
+addEventListener("resize",placeMenu);
 
 const Install=({p})=>{const[v,setV]=useState("Terminal"),[m,setM]=useState("Copy"),t={Terminal:`npx shadcn@latest add https://raw.githubusercontent.com/${repo}/main/registry/${p.id}.json`,"Coding agent":`Add the component at https://github.com/${repo}/blob/main/${p.cat[0]}/${p.file}.tsx to my components folder, then use it where it fits.`,"By hand":`import { ${p.file} } from "./components/${p.file}";`}[v];
   return h("div",{className:"glow term"},h(Seg,{v,set:setV,opts:["Terminal","Coding agent","By hand"],label:"Way to install"}),h("code",null,t),h("button",{className:"btn",onClick:()=>write(t,setM,"Copy")},m))};
@@ -3605,8 +3618,10 @@ mount("lib",Library);
 const route=()=>{const x=location.hash.slice(1),on=x==="library"||cats.some(c=>c[0]===x)||all.some(p=>p.id===x);$("home").hidden=on;$("lib").hidden=!on;document.body.classList.toggle("libon",on);$("panel").hidden=true;$("menu").setAttribute("aria-expanded","false");
   if(on)scrollTo({top:0,behavior:"instant"});else if(x)$(x)?.scrollIntoView({behavior:"instant"});const p=all.find(a=>a.id===x),c=cats.find(a=>a[0]===x);document.title=(p?p.name+" · ":c?c[1]+" · ":"")+"UI for Agents"};
 addEventListener("hashchange",route);route();
-$("menu").onclick=()=>{const o=$("panel").hidden;$("panel").hidden=!o;$("menu").setAttribute("aria-expanded",o)};
+$("menu").onclick=()=>{placeMenu();const o=$("panel").hidden;$("panel").hidden=!o;$("menu").setAttribute("aria-expanded",o)};
 document.addEventListener("click",e=>{if(!e.target.closest("body>nav")||e.target.closest("#panel a")){$("panel").hidden=true;$("menu").setAttribute("aria-expanded","false")}});
+$("menu").addEventListener("keydown",e=>{if(e.key==="ArrowDown"){e.preventDefault();if($("panel").hidden)$("menu").click();$("panel").querySelector("a").focus()}});
+$("panel").addEventListener("keydown",e=>{const l=[...$("panel").querySelectorAll("a")],n=l.indexOf(document.activeElement)+({ArrowDown:1,ArrowUp:-1}[e.key]||0);if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();l[(n+l.length)%l.length].focus()}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("panel").hidden){$("menu").click();$("menu").focus()}});
 
 
