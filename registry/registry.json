@@ -1,0 +1,355 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ui-for-agents",
+  "homepage": "https://ui-for-agents.vercel.app",
+  "items": [
+    {
+      "name": "action-button",
+      "type": "registry:component",
+      "title": "Action button",
+      "description": "Follows the work behind it: busy, done or try again.",
+      "files": [
+        {
+          "path": "components/ActionButton.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-card",
+      "type": "registry:component",
+      "title": "Agent card",
+      "description": "An agent at a glance, with a switch to turn it off.",
+      "files": [
+        {
+          "path": "components/AgentCard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:component",
+      "title": "Agent inbox",
+      "description": "Every request from your agents, answered in one place.",
+      "files": [
+        {
+          "path": "screens/AgentInbox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-settings",
+      "type": "registry:component",
+      "title": "Agent settings",
+      "description": "Limits, approvals and alerts, with changes saved on purpose.",
+      "files": [
+        {
+          "path": "screens/AgentSettings.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-status",
+      "type": "registry:component",
+      "title": "Agent status",
+      "description": "One row that says what an agent is doing and if it needs you.",
+      "files": [
+        {
+          "path": "components/AgentStatus.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "api-key-row",
+      "type": "registry:component",
+      "title": "API key row",
+      "description": "Show, copy or revoke a key, with the warning in place.",
+      "files": [
+        {
+          "path": "components/ApiKeyRow.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "handoff-note",
+      "type": "registry:component",
+      "title": "Handoff note",
+      "description": "What the agent finished, and what it left for a person.",
+      "files": [
+        {
+          "path": "components/HandoffNote.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "invite-people",
+      "type": "registry:component",
+      "title": "Invite people",
+      "description": "Add teammates, set roles and catch mistakes early.",
+      "files": [
+        {
+          "path": "blocks/InvitePeople.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "memory-list",
+      "type": "registry:component",
+      "title": "Memory list",
+      "description": "See, edit or remove what an agent remembers.",
+      "files": [
+        {
+          "path": "components/MemoryList.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-agents",
+      "type": "registry:component",
+      "title": "Phone agents",
+      "description": "One question at a time, then the day as a timeline.",
+      "files": [
+        {
+          "path": "mobile/PhoneAgents.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-approvals",
+      "type": "registry:component",
+      "title": "Phone approvals",
+      "description": "Swipe right to approve, left to decline.",
+      "files": [
+        {
+          "path": "mobile/PhoneApprovals.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-chat",
+      "type": "registry:component",
+      "title": "Phone chat",
+      "description": "A chat with one-tap answers.",
+      "files": [
+        {
+          "path": "mobile/PhoneChat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-run",
+      "type": "registry:component",
+      "title": "Phone run",
+      "description": "Time left, pause, and a way to change direction.",
+      "files": [
+        {
+          "path": "mobile/PhoneRun.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-spend",
+      "type": "registry:component",
+      "title": "Phone spending",
+      "description": "Cost for each day and each agent.",
+      "files": [
+        {
+          "path": "mobile/PhoneSpend.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "phone-voice",
+      "type": "registry:component",
+      "title": "Phone voice",
+      "description": "Say a task out loud and check it before sending.",
+      "files": [
+        {
+          "path": "mobile/PhoneVoice.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "plan-change",
+      "type": "registry:component",
+      "title": "Plan change",
+      "description": "Shows what an agent changed in its plan, and why.",
+      "files": [
+        {
+          "path": "components/PlanChange.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pricing-plans",
+      "type": "registry:component",
+      "title": "Pricing plans",
+      "description": "Three plans with monthly and yearly prices.",
+      "files": [
+        {
+          "path": "blocks/PricingPlans.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:component",
+      "title": "Prompt box",
+      "description": "A message box that grows, suggests and can stop a run.",
+      "files": [
+        {
+          "path": "components/PromptBox.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "question-card",
+      "type": "registry:component",
+      "title": "Question card",
+      "description": "An agent asks a person something and waits for the answer.",
+      "files": [
+        {
+          "path": "components/QuestionCard.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rolling-number",
+      "type": "registry:component",
+      "title": "Rolling number",
+      "description": "Digits roll to the new value.",
+      "files": [
+        {
+          "path": "motion/RollingNumber.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-budget",
+      "type": "registry:component",
+      "title": "Run budget",
+      "description": "Shows what an agent is spending, with a limit you can drag.",
+      "files": [
+        {
+          "path": "components/RunBudget.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "run-steps",
+      "type": "registry:component",
+      "title": "Run steps",
+      "description": "What the agent has done, is doing and will do next.",
+      "files": [
+        {
+          "path": "components/RunSteps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "seat-picker",
+      "type": "registry:component",
+      "title": "Seat picker",
+      "description": "Add or remove paid seats, and see the price change.",
+      "files": [
+        {
+          "path": "components/SeatPicker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "source-list",
+      "type": "registry:component",
+      "title": "Source list",
+      "description": "An answer where every claim points to its source.",
+      "files": [
+        {
+          "path": "components/SourceList.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "streamed-answer",
+      "type": "registry:component",
+      "title": "Streamed answer",
+      "description": "Text that arrives as it is written, and can be stopped.",
+      "files": [
+        {
+          "path": "components/StreamedAnswer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "text-reveal",
+      "type": "registry:component",
+      "title": "Text reveal",
+      "description": "Words come into focus one after another.",
+      "files": [
+        {
+          "path": "motion/TextReveal.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thinking-dots",
+      "type": "registry:component",
+      "title": "Thinking dots",
+      "description": "A small wave that says work is happening.",
+      "files": [
+        {
+          "path": "motion/ThinkingDots.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-orbit",
+      "type": "registry:component",
+      "title": "Tool orbit",
+      "description": "Tools circling an agent, with your own icons.",
+      "files": [
+        {
+          "path": "illustrations/ToolOrbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usage-overview",
+      "type": "registry:component",
+      "title": "Usage overview",
+      "description": "Daily use, and how much of the plan is left.",
+      "files": [
+        {
+          "path": "blocks/UsageOverview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}
