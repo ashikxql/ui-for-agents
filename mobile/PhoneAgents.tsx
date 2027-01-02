@@ -10,7 +10,7 @@ const marks = [
   "M3 12a5 5 0 0 1 9-3 5 5 0 0 1 9 3 5 5 0 0 1-9 3 5 5 0 0 1-9-3Z",
 ];
 
-function Mark({ n, hue, size = 40 }: { n: number; hue: number; size?: number }) {
+function Mark({ n, hue, size = 34 }: { n: number; hue: number; size?: number }) {
   return (
     <span aria-hidden="true" style={{ display: "grid", placeItems: "center", flex: "none", width: size, height: size, borderRadius: "50%", background: `light-dark(hsl(${hue} 90% 95%), hsl(${hue} 44% 19%))` }}>
       <svg viewBox="0 0 24 24" width={size * 0.5} fill={`light-dark(hsl(${hue} 72% 44%), hsl(${hue} 86% 66%))`}><path d={marks[n % marks.length]} /></svg>
@@ -18,43 +18,40 @@ function Mark({ n, hue, size = 40 }: { n: number; hue: number; size?: number }) 
   );
 }
 
-export type PhoneAgent = { id: string; name: string; hue: number; mark: number; note: string; time: string; /** Quick answers. Agents with answers wait at the top. */ answers?: string[]; /** 0 to 100 while it works */ progress?: number };
+export type PhoneAgent = { id: string; name: string; hue: number; mark: number; note: string; time: string; /** Quick answers. An agent with answers asks its question at the top. */ answers?: string[]; /** 0 to 100 while it works */ progress?: number };
 
-type Props = { agents: PhoneAgent[]; onAnswer: (id: string, answer: string) => void; onOpen?: (id: string) => void; onNew?: () => void };
+type Props = { agents: PhoneAgent[]; onAnswer: (id: string, answer: string) => void; onOpen?: (id: string) => void };
 
-export function PhoneAgents({ agents, onAnswer, onOpen, onNew }: Props) {
+/** One question at a time, then the day as a timeline. */
+export function PhoneAgents({ agents, onAnswer, onOpen }: Props) {
   const [said, setSaid] = React.useState<Record<string, string>>({});
-  const asks = (a: PhoneAgent) => !!a.answers && !said[a.id];
-  const busy = (a: PhoneAgent) => a.progress !== undefined && a.progress < 100;
-  const groups: [string, PhoneAgent[]][] = [
-    ["Needs you", agents.filter(asks)],
-    ["Working", agents.filter((a) => !asks(a) && busy(a))],
-    ["Done", agents.filter((a) => !asks(a) && !busy(a))],
-  ];
+  const asks = agents.filter((a) => a.answers && !said[a.id]);
+  const rest = agents.filter((a) => !asks.includes(a));
+  const now = asks[0];
   return (
-    <section className="pa" aria-label="Agents">
+    <section className="pa" aria-label="Today">
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <header>
-        <h1>Agents</h1>
-        {onNew && <button type="button" aria-label="New agent" onClick={onNew}><svg viewBox="0 0 20 20"><path d="M10 4.500v11M4.500 10h11" /></svg></button>}
-      </header>
-      {groups.map(([title, list]) => list.length > 0 && (
-        <div key={title}>
-          <h2>{title} <span>{list.length}</span></h2>
-          <ul>
-            {list.map((a) => (
-              <li key={a.id}>
-                <button type="button" className="pa-row" onClick={() => onOpen?.(a.id)}>
-                  <Mark n={a.mark} hue={a.hue} />
-                  <span><b>{a.name}</b><small data-full={asks(a)}>{said[a.id] ? "You said: " + said[a.id] : a.note}</small></span>
-                  <time>{busy(a) ? a.progress + "%" : a.time}</time>
-                </button>
-                {asks(a) && <div>{a.answers!.map((t) => <button key={t} type="button" onClick={() => { setSaid({ ...said, [a.id]: t }); onAnswer(a.id, t); }}>{t}</button>)}</div>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <h1 role="status">{now ? (asks.length === 1 ? "One question" : asks.length + " questions") + " for you" : "Nothing needs you"}</h1>
+      {now && (
+        <article key={now.id} style={{ "--h": now.hue } as React.CSSProperties}>
+          <header><Mark n={now.mark} hue={now.hue} /><b>{now.name}</b><time>{now.time}</time></header>
+          <p>{now.note}</p>
+          <div>{now.answers!.map((t) => <button key={t} type="button" onClick={() => { setSaid({ ...said, [now.id]: t }); onAnswer(now.id, t); }}>{t}</button>)}</div>
+        </article>
+      )}
+      <ol>
+        {rest.map((a) => {
+          const busy = a.progress !== undefined && a.progress < 100;
+          return (
+            <li key={a.id} data-busy={busy} style={{ "--h": a.hue } as React.CSSProperties}>
+              <button type="button" onClick={() => onOpen?.(a.id)}>
+                <time>{a.time}</time><i />
+                <span><b>{a.name}</b>{said[a.id] ? "Got your answer: " + said[a.id] : a.note}{busy && <em><s style={{ width: a.progress + "%" }} /></em>}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
@@ -63,13 +60,17 @@ export function PhoneAgents({ agents, onAnswer, onOpen, onNew }: Props) {
    Set --kit-accent and --kit-radius on any parent to restyle. */
 const css = `
 .pa{--ink:light-dark(#16181b,#f1f2f3);--mut:light-dark(#6c7178,#979ca4);--line:light-dark(#0000000d,#ffffff12);--soft:light-dark(#f4f5f6,#1f2123);--acc:var(--kit-accent,#1f7aff);
-  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:58px 18px 34px;overflow-y:auto;scrollbar-width:none}
+  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:66px 20px 34px;overflow-y:auto;scrollbar-width:none}
 .pa *{box-sizing:border-box}:where(.pa) button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.pa button:disabled{cursor:default}.pa :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pa header{display:flex;align-items:center;justify-content:space-between;min-height:40px}.pa h1{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-.pa header button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 4px 14px light-dark(#0000000f,#0006)}.pa header svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.pa h2{margin:20px 0 4px;color:var(--mut);font-size:13px;font-weight:500}.pa ul{margin:0;padding:0;list-style:none}
-.pa-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px 0!important;text-align:left}.pa-row>span:not([aria-hidden]){flex:1;min-width:0}
-.pa b{display:block;font-weight:550}.pa small{display:block;overflow:hidden;color:var(--mut);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.pa small[data-full=true]{color:var(--ink);white-space:normal}.pa time{color:var(--mut);font-size:13px;line-height:21px;font-variant-numeric:tabular-nums}
-.pa li>div{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px 52px}.pa li>div button{min-height:36px;padding:0 15px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:500}
+.pa h1{margin:0 0 16px;font-size:25px;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.pa article{padding:16px;border-radius:24px;background:light-dark(hsl(var(--h) 80% 97%),hsl(var(--h) 26% 15%));animation:pa-in .35s cubic-bezier(.2,.8,.2,1)}
+.pa header{display:flex;align-items:center;gap:10px}.pa header b{flex:1;font-weight:550}.pa time{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.pa article p{margin:12px 2px 16px;color:var(--ink);font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.015em}
+.pa article div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.pa article button{min-height:44px;padding:0 10px;border-radius:14px;background:light-dark(#fff,#ffffff14);font-weight:550}.pa article button:first-child{background:light-dark(hsl(var(--h) 52% 42%),hsl(var(--h) 75% 74%));color:light-dark(#fff,#111213)}
+.pa ol{margin:22px 0 0;padding:0;list-style:none}.pa li button{display:grid;grid-template-columns:36px 9px minmax(0,1fr);gap:12px;width:100%;text-align:left}.pa li time{padding-top:1px}
+.pa li i{position:relative;width:9px;height:9px;margin-top:6px;border-radius:50%;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%))}.pa li:not(:last-child) i::after{content:"";position:absolute;top:14px;left:4px;width:1px;height:36px;background:light-dark(#0000001a,#ffffff24)}.pa li[data-busy=true] i::after{height:47px}
+.pa li span{padding-bottom:16px;color:var(--mut);font-size:14px}.pa li b{display:block;color:var(--ink);font-size:15px;font-weight:550}
+.pa em{display:block;width:100%;height:4px;margin-top:8px;border-radius:2px;background:var(--soft);overflow:hidden}.pa s{display:block;height:100%;border-radius:2px;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%));transition:width .6s}
+@keyframes pa-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.pa *{animation:none!important;transition:none!important}}
 `;

@@ -109,7 +109,7 @@ Phone-sized screens for the web.
 
 | Name | What it does | Install name |
 | --- | --- | --- |
-| [Phone agents](mobile/PhoneAgents.tsx) | Everyone at work today, with quick answers on top. | `phone-agents` |
+| [Phone agents](mobile/PhoneAgents.tsx) | One question at a time, then the day as a timeline. | `phone-agents` |
 | [Phone approvals](mobile/PhoneApprovals.tsx) | Swipe right to approve, left to decline. | `phone-approvals` |
 | [Phone chat](mobile/PhoneChat.tsx) | A chat with one-tap answers. | `phone-chat` |
 | [Phone run](mobile/PhoneRun.tsx) | Time left, pause, and a way to change direction. | `phone-run` |
