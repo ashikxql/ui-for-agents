@@ -108,7 +108,7 @@ pre .s{color:light-dark(#0b7a4b,#8fe0b8)}pre .k{color:light-dark(#0b5fd6,#8ab8ff
 </style>
 <section class="in sec" id="pieces"><div class="head"><h2>Every preview is running</h2><p>Click, type and drag. None of it is a picture. <a href="#library">See all 29</a></p></div><div id="sections" style="min-height:900px"></div></section>
 <section class="in sec" id="inbox"><div class="head"><h2>Whole screens, ready for your data</h2><p>Your app supplies the tasks and listens for the answer.</p></div><div id="screen" style="min-height:600px"></div></section>
-<section class="in sec" id="pocket"><div class="head two"><h2>Your agents,<br>on your phone</h2><p>Six phone screens, built with React for the browser. Every one is live, so tap around.</p></div><div id="phones" style="min-height:640px"></div></section>
+<section class="in sec" id="pocket"><div class="head"><h2>Your agents, on your phone</h2><p>Six phone screens, built with React for the browser. Every one is live, so tap around.</p></div><div id="phones" style="min-height:640px"></div></section>
 <style>
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}.bento>div{display:flex;flex-direction:column;grid-column:span 3;min-height:460px}.bento>.w4{grid-column:span 4}.bento>.w2{grid-column:span 2}
 .bento .t{order:2;padding:20px 26px 26px}.bento .t p{margin-top:6px}.art{position:relative;flex:1;overflow:hidden}
@@ -249,14 +249,12 @@ body>nav .btn{background:var(--btn);color:var(--onbtn)}
 </style>
 <style>
 /* Library menu */
-#panel{--in:25px;position:absolute;top:calc(100% + 6px);left:calc(var(--menu-x,0px) - var(--in));width:572px;padding:5px;border-radius:23px;background:light-dark(#f5f6f7,#1b1c1e);box-shadow:0 0 0 1px light-dark(#0000000f,#ffffff17),0 24px 64px light-dark(#0000001f,#000b);animation:in .2s}
-.menu-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:16px 8px 8px;border-radius:18px;background:light-dark(#fff,#111213);box-shadow:0 0 0 1px light-dark(#0000000d,#ffffff12)}
-#panel p{margin:0 0 6px;padding:0 12px;color:var(--mut);font-size:13.5px;line-height:20px}#panel ul{display:grid;gap:2px;margin:0;padding:0;list-style:none}
-#panel li a{display:block;padding:9px 12px;border-radius:11px;color:var(--ink);text-decoration:none}#panel li a:hover,#panel li a:focus-visible{background:light-dark(#f4f5f6,#1d1f21)}
-#panel b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:500}#panel b i{min-width:26px;padding:0 8px;border-radius:10px;background:light-dark(#f1f2f3,#232527);color:var(--mut);font-size:13px;line-height:20px;font-style:normal;font-weight:400;text-align:center;font-variant-numeric:tabular-nums}#panel li span{display:block;color:var(--mut);font-size:14px;line-height:20px}
-.menu-ft>*{white-space:nowrap}.menu-ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:5px 8px 0 20px;color:var(--mut);font-size:14px;line-height:20px}.menu-ft a{display:flex;align-items:center;min-height:38px;padding:0 12px;border-radius:11px;color:var(--ink);font-weight:500;text-decoration:none}.menu-ft a:hover,.menu-ft a:focus-visible{background:light-dark(#0000000a,#ffffff0f)}
+#panel{position:absolute;top:calc(100% + 6px);left:calc(var(--menu-x,0px) - 20px);display:grid;grid-template-columns:212px 336px;gap:8px;padding:8px;border-radius:20px;background:light-dark(#fff,#151618);box-shadow:0 0 0 1px light-dark(#00000012,#ffffff17),0 24px 64px light-dark(#0000001f,#000b);animation:in .2s}
+#panel ul{display:flex;flex-direction:column;gap:1px;margin:0;padding:0;list-style:none}#panel li:last-child{margin-top:auto;padding-top:7px;border-top:1px solid var(--edge)}
+#panel a{display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:12px;color:var(--ink);font-size:15px;text-decoration:none}#panel a b{font-weight:500}#panel a .g{width:17px;color:var(--mut)}#panel a i{margin-left:auto;color:var(--mut);font-size:13.5px;font-style:normal;font-variant-numeric:tabular-nums}#panel a[data-on=true],#panel a.all:hover,#panel a.all:focus-visible{background:var(--soft)}#panel a[data-on=true] .g{color:var(--acc)}
+.mp{display:flex;flex-direction:column;border-radius:13px;background:light-dark(#f4f5f7,#0d0e0f);overflow:hidden;pointer-events:none}.mp .fit{height:252px;border-radius:0;background:none;animation:in .25s}.mp>p{padding:0 16px 13px;color:var(--mut);font-size:14px;line-height:20px}
 #menu[aria-expanded=true]{background:var(--soft);color:var(--ink)}#menu svg{transition:rotate .2s}#menu[aria-expanded=true] svg{rotate:180deg}body>nav #menu{border-radius:19px}
-@media(max-width:700px){#panel{left:12px;right:12px;width:auto;max-height:calc(100dvh - 84px);overflow-y:auto}.menu-in{grid-template-columns:minmax(0,1fr);gap:14px}.menu-ft a{min-height:44px}}
+@media(max-width:700px){#panel{left:12px;right:12px;grid-template-columns:minmax(0,1fr)}.mp{display:none}#panel a{min-height:46px}#panel a[data-on=true]:not(:focus-visible){background:none}#panel a[data-on=true] .g{color:var(--mut)}}
 </style>
 <script type="text/plain" id="src-ActionButton">
 "use client";
@@ -1908,7 +1906,7 @@ const marks = [
   "M3 12a5 5 0 0 1 9-3 5 5 0 0 1 9 3 5 5 0 0 1-9 3 5 5 0 0 1-9-3Z",
 ];
 
-function Mark({ n, hue, size = 40 }: { n: number; hue: number; size?: number }) {
+function Mark({ n, hue, size = 34 }: { n: number; hue: number; size?: number }) {
   return (
     <span aria-hidden="true" style={{ display: "grid", placeItems: "center", flex: "none", width: size, height: size, borderRadius: "50%", background: `light-dark(hsl(${hue} 90% 95%), hsl(${hue} 44% 19%))` }}>
       <svg viewBox="0 0 24 24" width={size * 0.5} fill={`light-dark(hsl(${hue} 72% 44%), hsl(${hue} 86% 66%))`}><path d={marks[n % marks.length]} /></svg>
@@ -1916,43 +1914,40 @@ function Mark({ n, hue, size = 40 }: { n: number; hue: number; size?: number }) 
   );
 }
 
-export type PhoneAgent = { id: string; name: string; hue: number; mark: number; note: string; time: string; /** Quick answers. Agents with answers wait at the top. */ answers?: string[]; /** 0 to 100 while it works */ progress?: number };
+export type PhoneAgent = { id: string; name: string; hue: number; mark: number; note: string; time: string; /** Quick answers. An agent with answers asks its question at the top. */ answers?: string[]; /** 0 to 100 while it works */ progress?: number };
 
-type Props = { agents: PhoneAgent[]; onAnswer: (id: string, answer: string) => void; onOpen?: (id: string) => void; onNew?: () => void };
+type Props = { agents: PhoneAgent[]; onAnswer: (id: string, answer: string) => void; onOpen?: (id: string) => void };
 
-export function PhoneAgents({ agents, onAnswer, onOpen, onNew }: Props) {
+/** One question at a time, then the day as a timeline. */
+export function PhoneAgents({ agents, onAnswer, onOpen }: Props) {
   const [said, setSaid] = React.useState<Record<string, string>>({});
-  const asks = (a: PhoneAgent) => !!a.answers && !said[a.id];
-  const busy = (a: PhoneAgent) => a.progress !== undefined && a.progress < 100;
-  const groups: [string, PhoneAgent[]][] = [
-    ["Needs you", agents.filter(asks)],
-    ["Working", agents.filter((a) => !asks(a) && busy(a))],
-    ["Done", agents.filter((a) => !asks(a) && !busy(a))],
-  ];
+  const asks = agents.filter((a) => a.answers && !said[a.id]);
+  const rest = agents.filter((a) => !asks.includes(a));
+  const now = asks[0];
   return (
-    <section className="pa" aria-label="Agents">
+    <section className="pa" aria-label="Today">
       <style dangerouslySetInnerHTML={{ __html: css }} />
-      <header>
-        <h1>Agents</h1>
-        {onNew && <button type="button" aria-label="New agent" onClick={onNew}><svg viewBox="0 0 20 20"><path d="M10 4.500v11M4.500 10h11" /></svg></button>}
-      </header>
-      {groups.map(([title, list]) => list.length > 0 && (
-        <div key={title}>
-          <h2>{title} <span>{list.length}</span></h2>
-          <ul>
-            {list.map((a) => (
-              <li key={a.id}>
-                <button type="button" className="pa-row" onClick={() => onOpen?.(a.id)}>
-                  <Mark n={a.mark} hue={a.hue} />
-                  <span><b>{a.name}</b><small data-full={asks(a)}>{said[a.id] ? "You said: " + said[a.id] : a.note}</small></span>
-                  <time>{busy(a) ? a.progress + "%" : a.time}</time>
-                </button>
-                {asks(a) && <div>{a.answers!.map((t) => <button key={t} type="button" onClick={() => { setSaid({ ...said, [a.id]: t }); onAnswer(a.id, t); }}>{t}</button>)}</div>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+      <h1 role="status">{now ? (asks.length === 1 ? "One question" : asks.length + " questions") + " for you" : "Nothing needs you"}</h1>
+      {now && (
+        <article key={now.id} style={{ "--h": now.hue } as React.CSSProperties}>
+          <header><Mark n={now.mark} hue={now.hue} /><b>{now.name}</b><time>{now.time}</time></header>
+          <p>{now.note}</p>
+          <div>{now.answers!.map((t) => <button key={t} type="button" onClick={() => { setSaid({ ...said, [now.id]: t }); onAnswer(now.id, t); }}>{t}</button>)}</div>
+        </article>
+      )}
+      <ol>
+        {rest.map((a) => {
+          const busy = a.progress !== undefined && a.progress < 100;
+          return (
+            <li key={a.id} data-busy={busy} style={{ "--h": a.hue } as React.CSSProperties}>
+              <button type="button" onClick={() => onOpen?.(a.id)}>
+                <time>{a.time}</time><i />
+                <span><b>{a.name}</b>{said[a.id] ? "Got your answer: " + said[a.id] : a.note}{busy && <em><s style={{ width: a.progress + "%" }} /></em>}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }
@@ -1961,14 +1956,18 @@ export function PhoneAgents({ agents, onAnswer, onOpen, onNew }: Props) {
    Set --kit-accent and --kit-radius on any parent to restyle. */
 const css = `
 .pa{--ink:light-dark(#16181b,#f1f2f3);--mut:light-dark(#6c7178,#979ca4);--line:light-dark(#0000000d,#ffffff12);--soft:light-dark(#f4f5f6,#1f2123);--acc:var(--kit-accent,#1f7aff);
-  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:58px 18px 34px;overflow-y:auto;scrollbar-width:none}
+  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:66px 20px 34px;overflow-y:auto;scrollbar-width:none}
 .pa *{box-sizing:border-box}:where(.pa) button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.pa button:disabled{cursor:default}.pa :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pa header{display:flex;align-items:center;justify-content:space-between;min-height:40px}.pa h1{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-.pa header button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 4px 14px light-dark(#0000000f,#0006)}.pa header svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.pa h2{margin:20px 0 4px;color:var(--mut);font-size:13px;font-weight:500}.pa ul{margin:0;padding:0;list-style:none}
-.pa-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px 0!important;text-align:left}.pa-row>span:not([aria-hidden]){flex:1;min-width:0}
-.pa b{display:block;font-weight:550}.pa small{display:block;overflow:hidden;color:var(--mut);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.pa small[data-full=true]{color:var(--ink);white-space:normal}.pa time{color:var(--mut);font-size:13px;line-height:21px;font-variant-numeric:tabular-nums}
-.pa li>div{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px 52px}.pa li>div button{min-height:36px;padding:0 15px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:500}
+.pa h1{margin:0 0 16px;font-size:25px;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.pa article{padding:16px;border-radius:24px;background:light-dark(hsl(var(--h) 80% 97%),hsl(var(--h) 26% 15%));animation:pa-in .35s cubic-bezier(.2,.8,.2,1)}
+.pa header{display:flex;align-items:center;gap:10px}.pa header b{flex:1;font-weight:550}.pa time{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.pa article p{margin:12px 2px 16px;color:var(--ink);font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.015em}
+.pa article div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.pa article button{min-height:44px;padding:0 10px;border-radius:14px;background:light-dark(#fff,#ffffff14);font-weight:550}.pa article button:first-child{background:light-dark(hsl(var(--h) 52% 42%),hsl(var(--h) 75% 74%));color:light-dark(#fff,#111213)}
+.pa ol{margin:22px 0 0;padding:0;list-style:none}.pa li button{display:grid;grid-template-columns:36px 9px minmax(0,1fr);gap:12px;width:100%;text-align:left}.pa li time{padding-top:1px}
+.pa li i{position:relative;width:9px;height:9px;margin-top:6px;border-radius:50%;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%))}.pa li:not(:last-child) i::after{content:"";position:absolute;top:14px;left:4px;width:1px;height:36px;background:light-dark(#0000001a,#ffffff24)}.pa li[data-busy=true] i::after{height:47px}
+.pa li span{padding-bottom:16px;color:var(--mut);font-size:14px}.pa li b{display:block;color:var(--ink);font-size:15px;font-weight:550}
+.pa em{display:block;width:100%;height:4px;margin-top:8px;border-radius:2px;background:var(--soft);overflow:hidden}.pa s{display:block;height:100%;border-radius:2px;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%));transition:width .6s}
+@keyframes pa-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.pa *{animation:none!important;transition:none!important}}
 `;
 </script>
@@ -3207,33 +3206,36 @@ const marks = [
   "M12 2.500 15 9l6.500 3L15 15l-3 6.500L9 15l-6.500-3L9 9Z",
   "M3 12a5 5 0 0 1 9-3 5 5 0 0 1 9 3 5 5 0 0 1-9 3 5 5 0 0 1-9-3Z"
 ];
-function Mark({ n, hue, size = 40 }) {
+function Mark({ n, hue, size = 34 }) {
   return /* @__PURE__ */ React.createElement("span", { "aria-hidden": "true", style: { display: "grid", placeItems: "center", flex: "none", width: size, height: size, borderRadius: "50%", background: `light-dark(hsl(${hue} 90% 95%), hsl(${hue} 44% 19%))` } }, /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 24 24", width: size * 0.5, fill: `light-dark(hsl(${hue} 72% 44%), hsl(${hue} 86% 66%))` }, /* @__PURE__ */ React.createElement("path", { d: marks[n % marks.length] })));
 }
-function PhoneAgents({ agents, onAnswer, onOpen, onNew }) {
+function PhoneAgents({ agents, onAnswer, onOpen }) {
   const [said, setSaid] = React.useState({});
-  const asks = (a) => !!a.answers && !said[a.id];
-  const busy = (a) => a.progress !== void 0 && a.progress < 100;
-  const groups = [
-    ["Needs you", agents.filter(asks)],
-    ["Working", agents.filter((a) => !asks(a) && busy(a))],
-    ["Done", agents.filter((a) => !asks(a) && !busy(a))]
-  ];
-  return /* @__PURE__ */ React.createElement("section", { className: "pa", "aria-label": "Agents" }, /* @__PURE__ */ React.createElement("style", { dangerouslySetInnerHTML: { __html: css } }), /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h1", null, "Agents"), onNew && /* @__PURE__ */ React.createElement("button", { type: "button", "aria-label": "New agent", onClick: onNew }, /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 20 20" }, /* @__PURE__ */ React.createElement("path", { d: "M10 4.500v11M4.500 10h11" })))), groups.map(([title, list]) => list.length > 0 && /* @__PURE__ */ React.createElement("div", { key: title }, /* @__PURE__ */ React.createElement("h2", null, title, " ", /* @__PURE__ */ React.createElement("span", null, list.length)), /* @__PURE__ */ React.createElement("ul", null, list.map((a) => /* @__PURE__ */ React.createElement("li", { key: a.id }, /* @__PURE__ */ React.createElement("button", { type: "button", className: "pa-row", onClick: () => onOpen?.(a.id) }, /* @__PURE__ */ React.createElement(Mark, { n: a.mark, hue: a.hue }), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, a.name), /* @__PURE__ */ React.createElement("small", { "data-full": asks(a) }, said[a.id] ? "You said: " + said[a.id] : a.note)), /* @__PURE__ */ React.createElement("time", null, busy(a) ? a.progress + "%" : a.time)), asks(a) && /* @__PURE__ */ React.createElement("div", null, a.answers.map((t) => /* @__PURE__ */ React.createElement("button", { key: t, type: "button", onClick: () => {
-    setSaid({ ...said, [a.id]: t });
-    onAnswer(a.id, t);
-  } }, t)))))))));
+  const asks = agents.filter((a) => a.answers && !said[a.id]);
+  const rest = agents.filter((a) => !asks.includes(a));
+  const now = asks[0];
+  return /* @__PURE__ */ React.createElement("section", { className: "pa", "aria-label": "Today" }, /* @__PURE__ */ React.createElement("style", { dangerouslySetInnerHTML: { __html: css } }), /* @__PURE__ */ React.createElement("h1", { role: "status" }, now ? (asks.length === 1 ? "One question" : asks.length + " questions") + " for you" : "Nothing needs you"), now && /* @__PURE__ */ React.createElement("article", { key: now.id, style: { "--h": now.hue } }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement(Mark, { n: now.mark, hue: now.hue }), /* @__PURE__ */ React.createElement("b", null, now.name), /* @__PURE__ */ React.createElement("time", null, now.time)), /* @__PURE__ */ React.createElement("p", null, now.note), /* @__PURE__ */ React.createElement("div", null, now.answers.map((t) => /* @__PURE__ */ React.createElement("button", { key: t, type: "button", onClick: () => {
+    setSaid({ ...said, [now.id]: t });
+    onAnswer(now.id, t);
+  } }, t)))), /* @__PURE__ */ React.createElement("ol", null, rest.map((a) => {
+    const busy = a.progress !== void 0 && a.progress < 100;
+    return /* @__PURE__ */ React.createElement("li", { key: a.id, "data-busy": busy, style: { "--h": a.hue } }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => onOpen?.(a.id) }, /* @__PURE__ */ React.createElement("time", null, a.time), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement("b", null, a.name), said[a.id] ? "Got your answer: " + said[a.id] : a.note, busy && /* @__PURE__ */ React.createElement("em", null, /* @__PURE__ */ React.createElement("s", { style: { width: a.progress + "%" } })))));
+  })));
 }
 const css = `
 .pa{--ink:light-dark(#16181b,#f1f2f3);--mut:light-dark(#6c7178,#979ca4);--line:light-dark(#0000000d,#ffffff12);--soft:light-dark(#f4f5f6,#1f2123);--acc:var(--kit-accent,#1f7aff);
-  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:58px 18px 34px;overflow-y:auto;scrollbar-width:none}
+  box-sizing:border-box;height:100%;min-height:600px;background:light-dark(#fff,#111213);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;padding:66px 20px 34px;overflow-y:auto;scrollbar-width:none}
 .pa *{box-sizing:border-box}:where(.pa) button{padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}.pa button:disabled{cursor:default}.pa :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.pa header{display:flex;align-items:center;justify-content:space-between;min-height:40px}.pa h1{margin:0;font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.025em}
-.pa header button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--line),0 4px 14px light-dark(#0000000f,#0006)}.pa header svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
-.pa h2{margin:20px 0 4px;color:var(--mut);font-size:13px;font-weight:500}.pa ul{margin:0;padding:0;list-style:none}
-.pa-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:8px 0!important;text-align:left}.pa-row>span:not([aria-hidden]){flex:1;min-width:0}
-.pa b{display:block;font-weight:550}.pa small{display:block;overflow:hidden;color:var(--mut);font-size:14px;text-overflow:ellipsis;white-space:nowrap}.pa small[data-full=true]{color:var(--ink);white-space:normal}.pa time{color:var(--mut);font-size:13px;line-height:21px;font-variant-numeric:tabular-nums}
-.pa li>div{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px 52px}.pa li>div button{min-height:36px;padding:0 15px;border-radius:18px;background:var(--soft);font-size:14px;font-weight:500}
+.pa h1{margin:0 0 16px;font-size:25px;line-height:1.2;font-weight:600;letter-spacing:-.03em}
+.pa article{padding:16px;border-radius:24px;background:light-dark(hsl(var(--h) 80% 97%),hsl(var(--h) 26% 15%));animation:pa-in .35s cubic-bezier(.2,.8,.2,1)}
+.pa header{display:flex;align-items:center;gap:10px}.pa header b{flex:1;font-weight:550}.pa time{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.pa article p{margin:12px 2px 16px;color:var(--ink);font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-.015em}
+.pa article div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.pa article button{min-height:44px;padding:0 10px;border-radius:14px;background:light-dark(#fff,#ffffff14);font-weight:550}.pa article button:first-child{background:light-dark(hsl(var(--h) 52% 42%),hsl(var(--h) 75% 74%));color:light-dark(#fff,#111213)}
+.pa ol{margin:22px 0 0;padding:0;list-style:none}.pa li button{display:grid;grid-template-columns:36px 9px minmax(0,1fr);gap:12px;width:100%;text-align:left}.pa li time{padding-top:1px}
+.pa li i{position:relative;width:9px;height:9px;margin-top:6px;border-radius:50%;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%))}.pa li:not(:last-child) i::after{content:"";position:absolute;top:14px;left:4px;width:1px;height:36px;background:light-dark(#0000001a,#ffffff24)}.pa li[data-busy=true] i::after{height:47px}
+.pa li span{padding-bottom:16px;color:var(--mut);font-size:14px}.pa li b{display:block;color:var(--ink);font-size:15px;font-weight:550}
+.pa em{display:block;width:100%;height:4px;margin-top:8px;border-radius:2px;background:var(--soft);overflow:hidden}.pa s{display:block;height:100%;border-radius:2px;background:light-dark(hsl(var(--h) 60% 48%),hsl(var(--h) 70% 68%));transition:width .6s}
+@keyframes pa-in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.pa *{animation:none!important;transition:none!important}}
 `;
 
@@ -3473,7 +3475,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms)),phone=c=>h("div",{className:"fra
 const P={
 Card(){const[a,setA]=useState(true),[b,setB]=useState(false);return h("div",{style:{display:"grid",gap:12,width:"100%",maxWidth:400}},h(AgentCard,{name:"Juno",job:"Sorts and answers support mail",hue:268,mark:0,on:a,onToggle:setA,stats:[["Handled","142"],["Asked you","6"],["Spent","$4.20"]]}),h(AgentCard,{name:"Fern",job:"Keeps the sales list tidy",hue:152,mark:1,on:b,onToggle:setB,stats:[["Handled","38"],["Asked you","1"],["Spent","$0.90"]]}))},
 Stream(){const full="Start with the sign-up form. It loses more people than the rest of the site together, and the fix is small.\n\nMove the phone number to the last step and say why you need it. Then watch the numbers for a week before you change anything else.",[n,setN]=useState(0),[stop,setStop]=useState(false),w=full.split(" ");useEffect(()=>{if(stop)return;if(n>=w.length){const t=setTimeout(()=>setN(0),5000);return()=>clearTimeout(t)}const t=setTimeout(()=>setN(n+1),75);return()=>clearTimeout(t)},[n,stop]);return h(StreamedAnswer,{question:"What should we fix first?",text:w.slice(0,n).join(" "),streaming:!stop&&n<w.length,onStop:()=>setStop(true),onAgain:()=>{setN(0);setStop(false)}})},
-Agents(){const[p,setP]=useState(46);useEffect(()=>{const t=setInterval(()=>setP(x=>x>=96?12:x+3),900);return()=>clearInterval(t)},[]);return phone(h(PhoneAgents,{onAnswer(){},onNew(){},agents:[{id:"j",name:"Juno",hue:268,mark:0,time:"9:28",note:"A customer wants to pay by invoice. Is that all right?",answers:["Yes, allow it","Card only"]},{id:"i",name:"Ida",hue:42,mark:1,time:"9:12",note:"Delivery costs $18. Should I order?",answers:["Order it","I'll collect it"]},{id:"o",name:"Otto",hue:212,mark:3,time:"now",note:"Comparing 9 hotels",progress:p},{id:"f",name:"Fern",hue:152,mark:4,time:"9:05",note:"Cleaned up 112 contacts"},{id:"m",name:"Milo",hue:24,mark:2,time:"8:40",note:"Sent the Friday report to 6 people"},{id:"b",name:"Bea",hue:338,mark:0,time:"8:15",note:"Booked the 08:15 train"}]}))},
+Agents(){const[p,setP]=useState(46);useEffect(()=>{const t=setInterval(()=>setP(x=>x>=96?12:x+3),900);return()=>clearInterval(t)},[]);return phone(h(PhoneAgents,{onAnswer(){},agents:[{id:"j",name:"Juno",hue:268,mark:0,time:"9:28",note:"A customer wants to pay by invoice. Is that all right?",answers:["Yes, allow it","Card only"]},{id:"i",name:"Ida",hue:42,mark:1,time:"9:12",note:"Delivery costs $18. Should I order?",answers:["Order it","I'll collect it"]},{id:"o",name:"Otto",hue:212,mark:3,time:"now",note:"Comparing 9 hotels",progress:p},{id:"f",name:"Fern",hue:152,mark:4,time:"9:05",note:"Cleaned up 112 contacts"},{id:"m",name:"Milo",hue:24,mark:2,time:"8:40",note:"Sent the Friday report to 6 people"},{id:"b",name:"Bea",hue:338,mark:0,time:"8:15",note:"Booked the 08:15 train"}]}))},
 Run(){const S=[{text:"Read the old pages",minutes:3},{text:"Write the new pages",minutes:8},{text:"Check every link",minutes:4},{text:"Share it with you",minutes:1}],[d,setD]=useState(1),[x,setX]=useState(false);useEffect(()=>{if(x)return;const t=setTimeout(()=>setD(d>=4?0:d+1),d>=4?3000:2600);return()=>clearTimeout(t)},[d,x]);return phone(h(PhoneRun,{title:"Update the help pages",steps:S,done:d,paused:x,onPause:setX,onSteer(){}}))},
 Voice(){const full="Find a dentist near the office who has time on Thursday morning",[on,setOn]=useState(false),w=full.split(" "),[n,setN]=useState(w.length),[l,setL]=useState([]);useEffect(()=>{if(!on)return;const a=setInterval(()=>setL(x=>[...x.slice(-26),.15+Math.abs(Math.sin(Date.now()/210))*.55+Math.random()*.3]),110),b=setInterval(()=>setN(x=>{if(x>=w.length){setOn(false);return x}return x+1}),330);return()=>{clearInterval(a);clearInterval(b)}},[on]);return phone(h(PhoneVoice,{heard:w.slice(0,n).join(" "),listening:on,levels:l,onListen:v=>{if(v)setN(0);setOn(v)},onSend:()=>setN(0)}))},
 Spend(){return phone(h(PhoneSpend,{limit:40,agents:[{name:"Juno",color:"#8f6bff"},{name:"Otto",color:"#f4742b"},{name:"Fern",color:"#1fae74"}],days:[["Monday",1.9,.8,.4],["Tuesday",2.4,1.1,.6],["Wednesday",1.6,2.3,.5],["Thursday",2.9,1.4,.9],["Friday",2.2,1.9,.7],["Saturday",.6,.3,.2],["Sunday",.4,.5,.1]].map(([label,...parts])=>({label,parts}))}))},
@@ -3502,12 +3504,12 @@ const cats=[["components","Components","Inputs, agent cards, buttons",[["PromptB
 ["screens","Screens","Complete app pages",[["AgentInbox","Agent inbox","Every request from your agents, answered in one place.",P.Inbox,1000],["AgentSettings","Agent settings","Limits, approvals and alerts, with changes saved on purpose.",P.Settings,760]]],
 ["illustrations","Illustrations","Moving art for landing pages",[["ToolOrbit","Tool orbit","Tools circling an agent, with your own icons.",P.Orbit,350]]],
 ["motion","Motion","Numbers, text and loaders",[["RollingNumber","Rolling number","Digits roll to the new value.",P.Rolling,360],["TextReveal","Text reveal","Words come into focus one after another.",P.Reveal,470],["ThinkingDots","Thinking dots","A small wave that says work is happening.",P.Dots,260]]],
-["mobile","Mobile","Phone-sized web screens",[["PhoneAgents","Phone agents","Everyone at work today, with quick answers on top.",P.Agents,376],["PhoneApprovals","Phone approvals","Swipe right to approve, left to decline.",P.Approve,376],["PhoneChat","Phone chat","A chat with one-tap answers.",P.Chat,376],["PhoneRun","Phone run","Time left, pause, and a way to change direction.",P.Run,376],["PhoneVoice","Phone voice","Say a task out loud and check it before sending.",P.Voice,376],["PhoneSpend","Phone spending","Cost for each day and each agent.",P.Spend,376]]]];
+["mobile","Mobile","Phone-sized web screens",[["PhoneAgents","Phone agents","One question at a time, then the day as a timeline.",P.Agents,376],["PhoneApprovals","Phone approvals","Swipe right to approve, left to decline.",P.Approve,376],["PhoneChat","Phone chat","A chat with one-tap answers.",P.Chat,376],["PhoneRun","Phone run","Time left, pause, and a way to change direction.",P.Run,376],["PhoneVoice","Phone voice","Say a task out loud and check it before sending.",P.Voice,376],["PhoneSpend","Phone spending","Cost for each day and each agent.",P.Spend,376]]]];
 const slug=f=>f.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase(),all=cats.flatMap(c=>c[3].map(p=>({cat:c,file:p[0],name:p[1],text:p[2],Demo:p[3],w:p[4],id:slug(p[0])}))),by=f=>all.find(p=>p.file===f);
 function Fit({p,live}){const o=useRef(),i=useRef();
   useEffect(()=>{const f=()=>{const a=o.current,b=i.current;if(!a||!b||!a.clientWidth)return;const k=Math.min(1,(a.clientWidth-40)/b.offsetWidth,(a.clientHeight-48)/b.offsetHeight);b.style.transform=`translate(-50%,-50%) scale(${k})`};const ro=new ResizeObserver(f);ro.observe(o.current);ro.observe(i.current);o.current.inert=!live;f();return()=>ro.disconnect()},[]);
   return h("div",{className:"fit",ref:o,"aria-hidden":live?undefined:true},h("div",{ref:i,style:{width:p.w}},h(p.Demo)))}
-const art={components:"M3 4h6v5H3zM12 4h5v5h-5zM3 12h5v4H3zM11 12h6v4h-6",blocks:"M3 4h14v4H3zM3 11h6v5H3zM12 11h5v5h-5z",screens:"M3 4h14v12H3zM3 7.5h14M7.5 7.5V16",illustrations:"M3 14c4-9 5 2 14-8M3 16c5-5 8 1 14-5",motion:"M4 10a6 6 0 1 0 6-6M4 10l-1.8-2M4 10l2-2",mobile:"M6.5 2.5h7v15h-7zM9 15h2"};
+const art={components:"M3 4h6v5H3zM12 4h5v5h-5zM3 12h5v4H3zM11 12h6v4h-6",blocks:"M3 4h14v4H3zM3 11h6v5H3zM12 11h5v5h-5z",screens:"M3 4h14v12H3zM3 7.5h14M7.5 7.5V16",illustrations:"M10 7.5a2.5 2.5 0 1 0 0 5 2.500 2.500 0 0 0 0-5M10 2.500a7.500 7.500 0 1 0 7.500 7.500M15.500 3.300a1.300 1.300 0 1 0 .01 2.600 1.300 1.300 0 0 0 0-2.600",motion:"M4 10a6 6 0 1 0 6-6M4 10l-1.8-2M4 10l2-2",mobile:"M6.5 2.5h7v15h-7zM9 15h2"};
 const Glyph=({c})=>h("svg",{className:"g",viewBox:"0 0 20 20","aria-hidden":true},h("path",{d:art[c]}));
 let kept=[];try{kept=JSON.parse(localStorage.getItem("kept")||"[]")}catch{}const keepers=new Set(),keep=id=>{kept=kept.includes(id)?kept.filter(x=>x!==id):[...kept,id];try{localStorage.setItem("kept",JSON.stringify(kept))}catch{}keepers.forEach(f=>f(kept))},useKept=()=>{const[k,set]=useState(kept);useEffect(()=>{keepers.add(set);return()=>keepers.delete(set)},[]);return k};
 const Tile=({p,flat,live})=>{const[ok,setOk]=useState(""),on=useKept().includes(p.id);return h("div",{className:"tile"+(p.cat[0]==="mobile"&&!flat?" tall":"")},h(Fit,{p,live}),h("button",{className:"ic keep",type:"button","aria-pressed":on,"aria-label":(on?"Remove ":"Save ")+p.name,title:on?"Saved":"Save",onClick:()=>keep(p.id)},h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M5.5 3.5h9v13L10 13l-4.500 3.500z"}))),h("div",{className:"cap"},h("b",null,h("a",{href:"#"+p.id},p.name)),h("span",null,p.text),
@@ -3577,9 +3579,10 @@ const addCmd=p=>`npx shadcn@latest add https://raw.githubusercontent.com/${repo}
 const CopyIc=({t,label})=>{const[ok,setOk]=useState("");return h("button",{className:"ic",type:"button","data-ok":ok==="Copied","aria-label":ok||label,title:ok||label,onClick:()=>write(t,setOk,"")},h("svg",{viewBox:"0 0 20 20"},h("path",{d:ok==="Copied"?"M4.5 10.4 8.4 14.2 15.5 6.4":"M7.5 7.5h8v8h-8zM12.5 7.5v-3h-8v8h3"})))};
 
 mount("theme",()=>{const d=useDark();return h("button",{className:"sun",type:"button",role:"switch","aria-checked":d,"aria-label":"Dark theme",onClick:flip},h("svg",{viewBox:"0 0 20 20"},h("circle",{cx:10,cy:10,r:3}),h("path",{d:"M10 3v1.200M10 15.800V17M3 10h1.200M15.800 10H17M5 5l.9.9M14.100 14.100l.9.9M15 5l-.9.9M5.900 14.100 5 15"})),h("svg",{viewBox:"0 0 20 20"},h("path",{d:"M16.500 11.800A6.800 6.800 0 0 1 8.200 3.500a6.800 6.800 0 1 0 8.300 8.300",fill:"currentColor"})))});
-mount("panel",()=>h(React.Fragment,null,
-  h("div",{className:"menu-in"},[["For your app","components","blocks","screens"],["Motion and mobile","illustrations","motion","mobile"]].map(([t,...ids])=>h("div",{key:t},h("p",{id:"m-"+ids[0]},t),h("ul",{"aria-labelledby":"m-"+ids[0]},ids.map(id=>{const c=cats.find(x=>x[0]===id);return h("li",{key:id},h("a",{href:"#"+id},h("b",null,c[1],h("i",null,c[3].length)),h("span",null,c[2])))}))))),
-  h("div",{className:"menu-ft"},h("span",null,"Free, with an MIT license"),h("a",{href:"#library"},"See all "+all.length+" pieces"))));
+const shown={components:"QuestionCard",blocks:"UsageOverview",screens:"AgentInbox",illustrations:"ToolOrbit",motion:"RollingNumber",mobile:"PhoneApprovals"};
+mount("panel",()=>{const[c,setC]=useState("components"),p=by(shown[c]),on=id=>({onPointerEnter:()=>setC(id),onFocus:()=>setC(id)});return h(React.Fragment,null,
+  h("ul",null,cats.map(x=>h("li",{key:x[0]},h("a",{href:"#"+x[0],"data-on":c===x[0],...on(x[0])},h(Glyph,{c:x[0]}),h("b",null,x[1]),h("i",null,x[3].length)))),h("li",null,h("a",{href:"#library",className:"all"},"Everything",h("i",null,all.length)))),
+  h("div",{className:"mp","aria-hidden":true},h(Fit,{key:c,p}),h("p",null,cats.find(x=>x[0]===c)[2])))});
 // The words in the menu start exactly under the word "Library".
 const placeMenu=()=>{const m=$("menu"),x=m.getBoundingClientRect().left+parseFloat(getComputedStyle(m).paddingLeft);document.body.style.setProperty("--menu-x",x+"px")};
 addEventListener("resize",placeMenu);
